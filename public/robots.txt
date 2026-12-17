@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /ceo
+Disallow: /api/
+
+Sitemap: https://bestvebsayt.vercel.app/sitemap.xml

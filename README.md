@@ -72,3 +72,17 @@ Bilish kerak bo'lganlar:
 - Supabase kalitlari kiritilmagan bo'lsa, sayt ma'lumotlarni `data/db.json` faylida saqlaydi (sinov uchun qulay).
 - Yuklangan rasmlar Supabase Storage'dagi `uploads` papkasiga tushadi.
 - Admin va CEO kodlari faqat shifrlangan (hash) holda saqlanadi; noto'g'ri kodni 15 daqiqada 10 martadan ko'p kiritib bo'lmaydi.
+
+---
+
+## Yangi ariza haqida Telegram xabari (ixtiyoriy)
+Har bir yangi ariza kelganda Telegram'ga xabar keladi:
+1. Telegram'da **@BotFather** ga yozing → `/newbot` → bot nomini kiriting. U bergan **token**ni saqlang.
+2. Yangi botingizga (yoki bot qo'shilgan guruhga) istalgan xabar yozing.
+3. Brauzerda `https://api.telegram.org/bot<TOKEN>/getUpdates` ni oching va `"chat":{"id": ...}` raqamini toping.
+4. Vercel → **Settings → Environment Variables** ga qo'shing: `TELEGRAM_BOT_TOKEN` (token) va `TELEGRAM_CHAT_ID` (raqam), keyin **Redeploy**.
+
+## Sertifikat rasmlari
+- Asl sertifikatlar `public/natijalar/` papkasida (to'liq) va `public/natijalar/thumb/` da (kichik nusxa) turadi.
+- Yangi natijalarni admin paneldagi **Natijalar** bo'limidan rasm bilan qo'shasiz; ular Supabase Storage'ga yuklanadi.
+- Saytda sertifikat ustiga bosilsa, to'liq ko'rinishda ochiladi (← → tugmalari bilan almashtiriladi).

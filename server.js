@@ -53,9 +53,10 @@ const failed = (ip) => { const a = attempts.get(ip) || { n: 0, t: Date.now() }; 
 const clientIp = (req) => String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
 
 // ---------- http helpers ----------
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
+const MIME = { '.xml': 'application/xml; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
+const SECURITY = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'X-Frame-Options': 'SAMEORIGIN' };
 function send(res, code, data, headers = {}) {
-  res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers });
+  res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...SECURITY, ...headers });
   res.end(JSON.stringify(data));
 }
 function cookies(req) {
@@ -77,7 +78,7 @@ function serveFile(res, file) {
   fs.readFile(file, (err, buf) => {
     if (err) { res.writeHead(404, { 'Content-Type': 'text/plain' }); return res.end('Not found'); }
     const ext = path.extname(file).toLowerCase();
-    res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Cache-Control': file.startsWith(UPLOADS) ? 'public, max-age=86400' : 'no-cache' });
+    res.writeHead(200, { ...SECURITY, 'Content-Type': MIME[ext] || 'application/octet-stream', 'Cache-Control': file.startsWith(UPLOADS) ? 'public, max-age=86400' : 'no-cache' });
     res.end(buf);
   });
 }
@@ -142,9 +143,38 @@ function publicData() {
     faqs: [...db.Faq].sort(byOrder),
     testimonials: [...db.Testimonial].sort(byOrder),
     topResults: rankedResults().slice(0, 3),
+    stats: resultStats(),
   };
 }
-async function submitApplication(b) {
+function resultStats() {
+  const p = db.ExamResult.map(withPercent).map((r) => r.percent).filter((x) => x != null);
+  return { results: db.ExamResult.length, best: p.length ? Math.max(...p) : null, average: p.length ? Math.round((p.reduce((a, b) => a + b, 0) / p.length) * 10) / 10 : null };
+}
+
+// Optional: Telegram message to the admin for every new application.
+// Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID (see README). Without them nothing is sent.
+async function notifyTelegram(rec) {
+  const token = String(process.env.TELEGRAM_BOT_TOKEN || '').trim(); const chat = String(process.env.TELEGRAM_CHAT_ID || '').trim();
+  if (!token || !chat) return;
+  const lines = [`🆕 Yangi ariza: ${rec.application_id}`, `👤 ${rec.full_name}`, `📞 ${rec.phone}`, `📚 ${rec.course_name}`, `👥 ${rec.group_name}`];
+  if (rec.age) lines.push(`🎂 Yosh: ${rec.age}`);
+  if (rec.school) lines.push(`🏫 ${rec.school}`);
+  if (rec.comment) lines.push(`💬 ${rec.comment}`);
+  try {
+    const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 4000);
+    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, { method: 'POST', signal: ctrl.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text: lines.join('\n'), disable_web_page_preview: true }) });
+    clearTimeout(tm);
+  } catch (e) { console.error('Telegram xabari yuborilmadi:', e.message); }
+}
+const applyHits = new Map(); // anti-spam: max 5 applications per IP per hour
+function applyLimited(ip) {
+  const now2 = Date.now(); const list = (applyHits.get(ip) || []).filter((t) => now2 - t < 3600e3);
+  applyHits.set(ip, list);
+  return list.length >= 5;
+}
+async function submitApplication(b, ip) {
+  if (b.website) return { ok: false, reason: 'invalid', fields: {} }; // hidden field: only bots fill it
+  if (applyLimited(ip)) return { ok: false, reason: 'too_many' };
   const fields = {};
   const full_name = String(b.full_name || '').trim().slice(0, 200);
   const phone = digits(b.phone);
@@ -171,6 +201,8 @@ async function submitApplication(b) {
   };
   await store.upsert('Application', rec);
   db.Application.push(rec);
+  applyHits.get(ip).push(Date.now());
+  await notifyTelegram(rec);
   return { ok: true, applicationId: rec.application_id };
 }
 
@@ -213,7 +245,7 @@ async function api(req, res, url) {
   // --- public ---
   if (p === '/api/public' && m === 'GET') return send(res, 200, publicData());
   if (p === '/api/results' && m === 'GET') return send(res, 200, rankedResults());
-  if (p === '/api/apply' && m === 'POST') return send(res, 200, await submitApplication(await readBody(req, 100000)));
+  if (p === '/api/apply' && m === 'POST') return send(res, 200, await submitApplication(await readBody(req, 100000), ip));
   if (p === '/api/status' && m === 'POST') {
     const b = await readBody(req, 10000);
     const id = String(b.application_id || '').trim().toUpperCase(); const ph = digits(b.phone);
@@ -364,8 +396,8 @@ async function handler(req, res) {
     const file = path.normalize(path.join(PUBLIC, p));
     if (!file.startsWith(PUBLIC)) { res.writeHead(403); return res.end(); }
     if (fs.existsSync(file) && fs.statSync(file).isFile()) return serveFile(res, file);
-    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-    res.end('<!doctype html><meta charset="utf-8"><title>404</title><div style="font-family:sans-serif;text-align:center;padding:80px"><h1>404</h1><p>Sahifa topilmadi.</p><a href="/">Bosh sahifa</a></div>');
+    res.writeHead(404, { ...SECURITY, 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(fs.readFileSync(path.join(PUBLIC, '404.html')));
   } catch (e) {
     console.error(e);
     if (!res.headersSent) send(res, e.message === 'too_large' ? 413 : 500, { ok: false, reason: e.message.startsWith('Supabase') || e.message.startsWith('Storage') ? 'storage_error' : e.message });

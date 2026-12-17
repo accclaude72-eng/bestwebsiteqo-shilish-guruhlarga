@@ -68,28 +68,198 @@
   "Announcement": [],
   "Application": [],
   "ExamResult": [
-    {"student_name":"Xoljo'rayeva Bodomoy","img":"bee8e674f3ce85dec73f90ca3a8edbb6_bodomoy_page-0001.jpg","exam_date":"2026-01-27","score":71.37,"grade":"A+"},
-    {"student_name":"Musayeva Xulkar","img":"e1ee34fa19cfa8d74c8b37b60710a6be_c578a9ef1374cdbd7384bf028a05fa9a_page-0001.jpg","exam_date":"2025-04-14","score":67.57,"grade":"A"},
-    {"student_name":"Musayeva Xulkar","img":"729b0c1851192e0a83738b617d6cc846_IMG_3592.JPG","exam_date":"2025-04-14","score":67.57,"grade":"A"},
-    {"student_name":"Majidova Bonu","img":"1d5c96f979144675624e0d7bddabddbe_IMG_3585.JPG","exam_date":"2026-03-26","score":65.63,"grade":"A"},
-    {"student_name":"Ibadullayeva Muxlisa","img":"f56249c701c5d65eaea899a7d5d930ce_f10b19ff864cb72a847626b1e7059f6f_page-0001.jpg","exam_date":"2025-02-21","score":64.06,"grade":"B+"},
-    {"student_name":"Abdukarimova Umida","img":"e1b13eed5865176b4289dbb5f4fcfe24_7d0fc248051b64dcec51ae79487d862c_page-0001.jpg","exam_date":"2026-01-27","score":61.08,"grade":"B+"},
-    {"student_name":"Raimqulova Zahro -2-sertifikat","img":"c6c681768bbf9ff8c40ea5ad62f8bc3a_fec010a3d7d677085c5a04878797ad7d_page-0001.jpg","exam_date":"2026-03-26","score":59.75,"grade":"B"},
-    {"student_name":"Ergasheva Ruxshona-2-sertifikat","img":"9b0906e2f0225e8d0d028a0494b94862_58de88c4886167cf78acc778e6f7d49c_page-0001.jpg","exam_date":"2026-03-26","score":55.76,"grade":"B"},
-    {"student_name":"Muxammadiyev Xusan","img":"f36a501643f29a5651e3a98a1cf60a09_cc07557973989a06471245d30b3c9d0c_page-0001.jpg","exam_date":"2026-03-26","score":53.27,"grade":"C+"},
-    {"student_name":"Jo'raboyev Shoxjaxon","img":"118b23751b5bdc10a0e9f074e018b621_97bcb9fbc950779b2e4f8b4b876ee5ac_page-0001.jpg","exam_date":"2026-03-26","score":50.99,"grade":"C+"},
-    {"student_name":"Toshtemirova Husnora -2-sertifikat","img":"4c00768855ce1720999e2bad122e7d2c_da4f9d237b813bf8db6519bde621dd31_page-0001.jpg","exam_date":"2026-03-26","score":50.63,"grade":"C+"},
-    {"student_name":"Raimqulova Zahro","img":"28d5b3a0954339f1f7e34d1c7d7a4180_Zaxro_page-0001.jpg","exam_date":"2026-01-27","score":49.96,"grade":"C"},
-    {"student_name":"Uskanova Guliruxsora","img":"e1126823ba6691cf7c7c3bf061105cd9_69cfb2ef234c023ead113461781334e4_page-0001.jpg","exam_date":"2026-03-26","score":49.69,"grade":"C"},
-    {"student_name":"Abdullayeva Nozima","img":"dd63d381023d88cbb0559245c497c586_73bf658aafbf8a92be46e2c4fa08f3b2_page-0001.jpg","exam_date":"2026-03-26","score":49.42,"grade":"C"},
-    {"student_name":"Normamatova Odinabonu","img":"abbcdfb9acefafaaa1a76ac738d06979_06bd496cf1e97f65199c3cc95dad4198_page-0001.jpg","exam_date":"2026-03-26","score":48.38,"grade":"C"},
-    {"student_name":"Ergasheva Ruxshona","img":"bbceba2b51ee50274a60796b1fd333d2_ruxshona_page-0001.jpg","exam_date":"2026-01-27","score":48.31,"grade":"C"},
-    {"student_name":"Abdullayeva Dilshoda","img":"63b4c7b7d5b93e54ddad9ee4bf65792f_17444c55da7d643da9208a90d2b767b1_page-0001.jpg","exam_date":"2026-03-26","score":48.19,"grade":"C"},
-    {"student_name":"Toshtemirova Husnora","img":"f1822e6e2759e1b5f2c91f180294b893_xusnora_page-0001.jpg","exam_date":"2026-01-27","score":48.14,"grade":"C"},
-    {"student_name":"Rayimova Charos","img":"536b825addf867681865a057ce47ce06_49eb07082ba0dafe4f662995faef731d_page-0001.jpg","exam_date":"2025-11-03","score":47.32,"grade":"C"},
-    {"student_name":"Eshmanova Aziza","img":"a0267b24b549253cbb8781e78e6323eb_106f1fd58f5b48def22a44bb5628659a_page-0001.jpg","exam_date":"2026-03-26","score":47,"grade":"C"},
-    {"student_name":"Karimova Dilorom","img":"cc224202807408aab88a44cf171ecebc_57c1daf1ba904fc4704817e992286c08_page-0001.jpg","exam_date":"2026-03-26","score":46.82,"grade":"C"},
-    {"student_name":"Suvanqulov Abdulaziz","img":"763ef8ce724b0620cded319a1d529a1c_8e21adfc2b98d1e1dfbe1297fedec6c5_page-0001.jpg","exam_date":"2026-03-26","score":46.6,"grade":"C"},
-    {"student_name":"Raximov Fazliddin","img":"9505cf7e2b06ba4a0c3f8eb8ae8a0956_c94cae5feddc75f9f37cd2e7899f8267_page-0001.jpg","exam_date":"2026-03-26","score":46.07,"grade":"C"}
+    {
+      "student_name": "Xoljo'rayeva Bodomoy",
+      "img": "bee8e674f3ce85dec73f90ca3a8edbb6_bodomoy_page-0001.jpg",
+      "exam_date": "2026-01-27",
+      "score": 71.37,
+      "grade": "A+",
+      "image": "/natijalar/xoljorayeva-bodomoy.jpg"
+    },
+    {
+      "student_name": "Musayeva Xulkar",
+      "img": "e1ee34fa19cfa8d74c8b37b60710a6be_c578a9ef1374cdbd7384bf028a05fa9a_page-0001.jpg",
+      "exam_date": "2025-04-14",
+      "score": 67.57,
+      "grade": "A",
+      "image": "/natijalar/musayeva-xulkar.jpg"
+    },
+    {
+      "student_name": "Musayeva Xulkar",
+      "img": "729b0c1851192e0a83738b617d6cc846_IMG_3592.JPG",
+      "exam_date": "2025-04-14",
+      "score": 67.57,
+      "grade": "A",
+      "image": "/natijalar/musayeva-xulkar-2.jpg"
+    },
+    {
+      "student_name": "Majidova Bonu",
+      "img": "1d5c96f979144675624e0d7bddabddbe_IMG_3585.JPG",
+      "exam_date": "2026-03-26",
+      "score": 65.63,
+      "grade": "A",
+      "image": "/natijalar/majidova-bonu.jpg"
+    },
+    {
+      "student_name": "Ibadullayeva Muxlisa",
+      "img": "f56249c701c5d65eaea899a7d5d930ce_f10b19ff864cb72a847626b1e7059f6f_page-0001.jpg",
+      "exam_date": "2025-02-21",
+      "score": 64.06,
+      "grade": "B+",
+      "image": "/natijalar/ibadullayeva-muxlisa.jpg"
+    },
+    {
+      "student_name": "Abdukarimova Umida",
+      "img": "e1b13eed5865176b4289dbb5f4fcfe24_7d0fc248051b64dcec51ae79487d862c_page-0001.jpg",
+      "exam_date": "2026-01-27",
+      "score": 61.08,
+      "grade": "B+",
+      "image": "/natijalar/abdukarimova-umida.jpg"
+    },
+    {
+      "student_name": "Raimqulova Zahro -2-sertifikat",
+      "img": "c6c681768bbf9ff8c40ea5ad62f8bc3a_fec010a3d7d677085c5a04878797ad7d_page-0001.jpg",
+      "exam_date": "2026-03-26",
+      "score": 59.75,
+      "grade": "B",
+      "image": "/natijalar/raimqulova-zahro-2-sertifikat.jpg"
+    },
+    {
+      "student_name": "Ergasheva Ruxshona-2-sertifikat",
+      "img": "9b0906e2f0225e8d0d028a0494b94862_58de88c4886167cf78acc778e6f7d49c_page-0001.jpg",
+      "exam_date": "2026-03-26",
+      "score": 55.76,
+      "grade": "B",
+      "image": "/natijalar/ergasheva-ruxshona-2-sertifikat.jpg"
+    },
+    {
+      "student_name": "Muxammadiyev Xusan",
+      "img": "f36a501643f29a5651e3a98a1cf60a09_cc07557973989a06471245d30b3c9d0c_page-0001.jpg",
+      "exam_date": "2026-03-26",
+      "score": 53.27,
+      "grade": "C+",
+      "image": "/natijalar/muxammadiyev-xusan.jpg"
+    },
+    {
+      "student_name": "Jo'raboyev Shoxjaxon",
+      "img": "118b23751b5bdc10a0e9f074e018b621_97bcb9fbc950779b2e4f8b4b876ee5ac_page-0001.jpg",
+      "exam_date": "2026-03-26",
+      "score": 50.99,
+      "grade": "C+",
+      "image": "/natijalar/joraboyev-shoxjaxon.jpg"
+    },
+    {
+      "student_name": "Toshtemirova Husnora -2-sertifikat",
+      "img": "4c00768855ce1720999e2bad122e7d2c_da4f9d237b813bf8db6519bde621dd31_page-0001.jpg",
+      "exam_date": "2026-03-26",
+      "score": 50.63,
+      "grade": "C+",
+      "image": "/natijalar/toshtemirova-husnora-2-sertifikat.jpg"
+    },
+    {
+      "student_name": "Raimqulova Zahro",
+      "img": "28d5b3a0954339f1f7e34d1c7d7a4180_Zaxro_page-0001.jpg",
+      "exam_date": "2026-01-27",
+      "score": 49.96,
+      "grade": "C",
+      "image": "/natijalar/raimqulova-zahro.jpg"
+    },
+    {
+      "student_name": "Uskanova Guliruxsora",
+      "img": "e1126823ba6691cf7c7c3bf061105cd9_69cfb2ef234c023ead113461781334e4_page-0001.jpg",
+      "exam_date": "2026-03-26",
+      "score": 49.69,
+      "grade": "C",
+      "image": "/natijalar/uskanova-guliruxsora.jpg"
+    },
+    {
+      "student_name": "Abdullayeva Nozima",
+      "img": "dd63d381023d88cbb0559245c497c586_73bf658aafbf8a92be46e2c4fa08f3b2_page-0001.jpg",
+      "exam_date": "2026-03-26",
+      "score": 49.42,
+      "grade": "C",
+      "image": "/natijalar/abdullayeva-nozima.jpg"
+    },
+    {
+      "student_name": "Normamatova Odinabonu",
+      "img": "abbcdfb9acefafaaa1a76ac738d06979_06bd496cf1e97f65199c3cc95dad4198_page-0001.jpg",
+      "exam_date": "2026-03-26",
+      "score": 48.38,
+      "grade": "C",
+      "image": "/natijalar/normamatova-odinabonu.jpg"
+    },
+    {
+      "student_name": "Ergasheva Ruxshona",
+      "img": "bbceba2b51ee50274a60796b1fd333d2_ruxshona_page-0001.jpg",
+      "exam_date": "2026-01-27",
+      "score": 48.31,
+      "grade": "C",
+      "image": "/natijalar/ergasheva-ruxshona.jpg"
+    },
+    {
+      "student_name": "Abdullayeva Dilshoda",
+      "img": "63b4c7b7d5b93e54ddad9ee4bf65792f_17444c55da7d643da9208a90d2b767b1_page-0001.jpg",
+      "exam_date": "2026-03-26",
+      "score": 48.19,
+      "grade": "C",
+      "image": "/natijalar/abdullayeva-dilshoda.jpg"
+    },
+    {
+      "student_name": "Toshtemirova Husnora",
+      "img": "f1822e6e2759e1b5f2c91f180294b893_xusnora_page-0001.jpg",
+      "exam_date": "2026-01-27",
+      "score": 48.14,
+      "grade": "C",
+      "image": "/natijalar/toshtemirova-husnora.jpg"
+    },
+    {
+      "student_name": "Rayimova Charos",
+      "img": "536b825addf867681865a057ce47ce06_49eb07082ba0dafe4f662995faef731d_page-0001.jpg",
+      "exam_date": "2025-11-03",
+      "score": 47.32,
+      "grade": "C",
+      "image": "/natijalar/rayimova-charos.jpg"
+    },
+    {
+      "student_name": "Eshmanova Aziza",
+      "img": "a0267b24b549253cbb8781e78e6323eb_106f1fd58f5b48def22a44bb5628659a_page-0001.jpg",
+      "exam_date": "2026-03-26",
+      "score": 47,
+      "grade": "C",
+      "image": "/natijalar/eshmanova-aziza.jpg"
+    },
+    {
+      "student_name": "Karimova Dilorom",
+      "img": "cc224202807408aab88a44cf171ecebc_57c1daf1ba904fc4704817e992286c08_page-0001.jpg",
+      "exam_date": "2026-03-26",
+      "score": 46.82,
+      "grade": "C",
+      "image": "/natijalar/karimova-dilorom.jpg"
+    },
+    {
+      "student_name": "Suvanqulov Abdulaziz",
+      "img": "763ef8ce724b0620cded319a1d529a1c_8e21adfc2b98d1e1dfbe1297fedec6c5_page-0001.jpg",
+      "exam_date": "2026-03-26",
+      "score": 46.6,
+      "grade": "C",
+      "image": "/natijalar/suvanqulov-abdulaziz.jpg"
+    },
+    {
+      "student_name": "Raximov Fazliddin",
+      "img": "9505cf7e2b06ba4a0c3f8eb8ae8a0956_c94cae5feddc75f9f37cd2e7899f8267_page-0001.jpg",
+      "exam_date": "2026-03-26",
+      "score": 46.07,
+      "grade": "C",
+      "image": "/natijalar/raximov-fazliddin.jpg"
+    },
+    {
+      "id": "res-majidova-bonu-2026-01",
+      "student_name": "Majidova Bonu",
+      "img": "nonu_page-0001.jpg",
+      "image": "/natijalar/majidova-bonu-2-sertifikat.jpg",
+      "exam_date": "2026-01-27",
+      "score": 62.28,
+      "grade": "B+"
+    }
   ]
 }

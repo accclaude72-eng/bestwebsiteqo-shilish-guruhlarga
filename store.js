@@ -115,7 +115,7 @@ function seedData() {
   const seed = JSON.parse(JSON.stringify(require('./data/seed.json')));
   const out = {}; for (const e of ENTITIES) out[e] = seed[e] || [];
   out.ExamResult = (seed.ExamResult || []).map((r, i) => ({
-    id: crypto.randomBytes(8).toString('hex'), student_name: r.student_name, image_url: B44 + r.img, exam_type: 'milliy_sertifikat',
+    id: r.id || crypto.randomBytes(8).toString('hex'), student_name: r.student_name, image_url: r.image || B44 + r.img, exam_type: 'milliy_sertifikat',
     course_name: 'Milliy sertifikat', exam_date: r.exam_date, score: r.score, max_score: 75, grade: r.grade, note: '',
     created_date: new Date(Date.now() - i * 1000).toISOString(),
   }));
@@ -155,9 +155,29 @@ async function init() {
   if (USE_SB && !config.seeded && !db.Course.length && !db.ExamResult.length && !db.SiteSettings.length) {
     const s = seedData();
     for (const e of ENTITIES) if (s[e].length) { await sb('POST', TABLE[e], s[e].map((r) => pick(e, r))); db[e] = s[e]; }
-    console.log('Supabase: boshlang\'ich ma\'lumotlar yuklandi (kurs, guruh, ustoz, 23 natija).');
+    console.log('Supabase: boshlang\'ich ma\'lumotlar yuklandi (kurs, guruh, ustoz, natijalar).');
   }
   if (USE_SB && !config.seeded) await setConfig('seeded', '1');
+  await migrateCertificateImages();
+}
+
+// One-time update (Dec 2026): certificate photos moved from base44 to the site's own /natijalar folder,
+// and the Jan 2026 certificate of Majidova Bonu was added. Runs once per database.
+async function migrateCertificateImages() {
+  if (config.migr_results_local_v1) return;
+  const seed = require('./data/seed.json').ExamResult || [];
+  for (const r of db.ExamResult) {
+    const m = seed.find((x) => x.img && x.image && String(r.image_url || '').endsWith(x.img));
+    if (m && r.image_url !== m.image) { r.image_url = m.image; r.updated_date = new Date().toISOString(); await upsert('ExamResult', r); }
+  }
+  for (const x of seed.filter((y) => y.id)) { // results added after the first version (fixed ids, so never duplicated)
+    if (db.ExamResult.some((r) => r.id === x.id || r.image_url === x.image)) continue;
+    const rec = { id: x.id, student_name: x.student_name, image_url: x.image, exam_type: 'milliy_sertifikat', course_name: 'Milliy sertifikat',
+      exam_date: x.exam_date, score: x.score, max_score: 75, grade: x.grade, note: '', created_date: new Date().toISOString() };
+    await upsert('ExamResult', rec); db.ExamResult.push(rec);
+  }
+  await setConfig('migr_results_local_v1', '1');
+  if (!USE_SB) saveLocal();
 }
 
 // ---------- writes ----------

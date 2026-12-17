@@ -148,3 +148,43 @@ function readFileAsDataUrl(file) {
     r.onerror = reject; r.readAsDataURL(file);
   });
 }
+
+// ---------- certificates: thumbnails + full-screen viewer ----------
+function thumbOf(url) {
+  const u = String(url || '');
+  return u.startsWith('/natijalar/') && !u.startsWith('/natijalar/thumb/') ? u.replace('/natijalar/', '/natijalar/thumb/') : u;
+}
+// items: [{ src, title, sub }]; opens a viewer with arrows, keyboard and swipe support
+function openLightbox(items, start = 0) {
+  if (!items.length) return;
+  let i = Math.max(0, Math.min(start, items.length - 1));
+  const box = document.createElement('div'); box.className = 'lb'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+  box.innerHTML = `<div class="lb-top"><span class="lb-count"></span><div class="lb-actions"><a class="lb-btn" target="_blank" rel="noopener" aria-label="Asl rasmni ochish">${ic('download')}</a><button class="lb-btn" data-x aria-label="Yopish">${ic('x', 'icon-lg')}</button></div></div>
+    <button class="lb-nav prev" aria-label="Oldingi">${ic('arrow', 'icon-lg')}</button>
+    <figure class="lb-stage"><img alt=""><figcaption><p class="lb-title"></p><p class="lb-sub"></p></figcaption></figure>
+    <button class="lb-nav next" aria-label="Keyingi">${ic('arrow', 'icon-lg')}</button>`;
+  const img = $('img', box);
+  const show = () => {
+    const it = items[i];
+    img.classList.add('loading'); img.onload = () => img.classList.remove('loading');
+    img.src = it.src; img.alt = it.title || '';
+    $('.lb-title', box).textContent = it.title || ''; $('.lb-sub', box).textContent = it.sub || '';
+    $('.lb-count', box).textContent = `${i + 1} / ${items.length}`;
+    $('.lb-actions a', box).href = it.src;
+    $('.prev', box).style.visibility = i > 0 ? 'visible' : 'hidden';
+    $('.next', box).style.visibility = i < items.length - 1 ? 'visible' : 'hidden';
+    [items[i + 1], items[i - 1]].forEach((n) => { if (n) new Image().src = n.src; }); // preload neighbours
+  };
+  const go = (d) => { const n = i + d; if (n >= 0 && n < items.length) { i = n; show(); } };
+  const close = () => { box.remove(); document.removeEventListener('keydown', onKey); document.body.style.overflow = ''; };
+  const onKey = (e) => { if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); };
+  $('[data-x]', box).onclick = close;
+  $('.prev', box).onclick = () => go(-1); $('.next', box).onclick = () => go(1);
+  box.addEventListener('click', (e) => { if (e.target === box || e.target.classList.contains('lb-stage')) close(); });
+  let sx = null;
+  box.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); sx = null; });
+  document.addEventListener('keydown', onKey);
+  document.body.style.overflow = 'hidden';
+  document.body.appendChild(box); show();
+}
