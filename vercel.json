@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.js": { "maxDuration": 30, "includeFiles": "data/seed.json" }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index" },
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/admin/(.*)", "destination": "/admin.html" },
+    { "source": "/ceo", "destination": "/ceo.html" },
+    { "source": "/kurslar", "destination": "/index.html" },
+    { "source": "/natijalar", "destination": "/index.html" },
+    { "source": "/royxatdan-otish", "destination": "/index.html" },
+    { "source": "/kabinet", "destination": "/index.html" }
+  ],
+  "headers": [
+    { "source": "/(.*)\\.(js|css|html|json)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+  ]
+}

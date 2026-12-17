@@ -64,3 +64,19 @@ alter table app_config    enable row level security;
 insert into storage.buckets (id, name, public)
 values ('uploads', 'uploads', true)
 on conflict (id) do nothing;
+
+-- Atomic application number counter (BA-100001, BA-100002, ...), used by the server only
+create or replace function next_app_number() returns bigint
+language plpgsql as $$
+declare n bigint;
+begin
+  insert into app_config (key, value) values ('app_counter', '100000') on conflict (key) do nothing;
+  update app_config
+     set value = (greatest(value::bigint,
+                  coalesce((select max(nullif(regexp_replace(application_id, '\D', '', 'g'), '')::bigint) from applications), 0)) + 1)::text
+   where key = 'app_counter'
+  returning value::bigint into n;
+  return n;
+end $$;
+revoke execute on function next_app_number() from public, anon, authenticated;
+grant execute on function next_app_number() to service_role;

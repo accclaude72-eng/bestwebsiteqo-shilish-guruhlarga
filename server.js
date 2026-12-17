@@ -347,11 +347,17 @@ async function api(req, res, url) {
 }
 
 const SITE_ROUTES = ['/', '/kurslar', '/natijalar', '/royxatdan-otish', '/kabinet'];
-const server = http.createServer(async (req, res) => {
+let ready = null;
+async function handler(req, res) {
   try {
     const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
     const p = decodeURIComponent(url.pathname);
-    if (p.startsWith('/api/')) return await api(req, res, url);
+    if (p.startsWith('/api/')) {
+      if (!ready) ready = store.init().catch((e) => { ready = null; throw e; });
+      await ready;
+      await store.refreshIfStale();
+      return await api(req, res, url);
+    }
     if (SITE_ROUTES.includes(p.replace(/\/$/, '') || '/')) return serveFile(res, path.join(PUBLIC, 'index.html'));
     if (p === '/admin' || p.startsWith('/admin/')) return serveFile(res, path.join(PUBLIC, 'admin.html'));
     if (p === '/ceo' || p === '/ceo/') return serveFile(res, path.join(PUBLIC, 'ceo.html'));
@@ -364,19 +370,21 @@ const server = http.createServer(async (req, res) => {
     console.error(e);
     if (!res.headersSent) send(res, e.message === 'too_large' ? 413 : 500, { ok: false, reason: e.message.startsWith('Supabase') || e.message.startsWith('Storage') ? 'storage_error' : e.message });
   }
-});
+}
+module.exports = handler; // used by Vercel (api/index.js)
 
-store.init().then(() => {
-  server.listen(PORT, () => {
+if (require.main === module) {
+  ready = store.init();
+  ready.then(() => http.createServer(handler).listen(PORT, () => {
     console.log(`Ma'lumotlar bazasi: ${store.USE_SB ? 'Supabase' : 'mahalliy fayl (data/db.json)'}`);
     if (!cfg().admin_code) console.warn('DIQQAT: admin kodi sozlanmagan. .env faylida ADMIN_CODE ni kiriting.');
     if (!cfg().ceo_password) console.warn('DIQQAT: CEO paroli sozlanmagan. .env faylida CEO_PASSWORD ni kiriting.');
     console.log(`Best Academy ishga tushdi:  http://localhost:${PORT}`);
     console.log(`Admin panel:                http://localhost:${PORT}/admin`);
     console.log(`CEO panel:                  http://localhost:${PORT}/ceo`);
+  })).catch((e) => {
+    console.error("Ishga tushirib bo'lmadi:", e.message);
+    if (store.USE_SB) console.error("Supabase manzili/kalitini va supabase/schema.sql bajarilganini tekshiring.");
+    process.exit(1);
   });
-}).catch((e) => {
-  console.error("Ishga tushirib bo'lmadi:", e.message);
-  if (store.USE_SB) console.error("Supabase manzili/kalitini va supabase/schema.sql bajarilganini tekshiring.");
-  process.exit(1);
-});
+}

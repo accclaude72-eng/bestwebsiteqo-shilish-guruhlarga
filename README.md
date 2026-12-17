@@ -45,26 +45,30 @@ Ekranda `Ma'lumotlar bazasi: Supabase` yozuvi chiqishi kerak. Birinchi ishga tus
 
 `ADMIN_CODE` va `CEO_PASSWORD` faqat birinchi marta ishlatiladi. Keyin ular Supabase'da shifrlangan (hash) holda saqlanadi, ularni CEO paneldagi **"Kirish kodlari"** bo'limida almashtirasiz.
 
-### 5. Internetga joylash (Render.com — bepul)
-Supabase faqat ma'lumotlar bazasi, saytning o'zi Render'da ishlaydi:
-1. Kod GitHub'ga yuklangan bo'lishi kerak.
-2. https://render.com → GitHub bilan kiring → **New +** → **Web Service** → repozitoriyni tanlang.
-3. Sozlamalar:
-   - **Runtime:** Node
-   - **Build Command:** `npm install`
-   - **Start Command:** `node server.js`
-   - **Instance Type:** Free
-4. **Environment Variables** bo'limiga 4 ta qiymatni qo'shing: `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `ADMIN_CODE`, `CEO_PASSWORD`.
-5. **Create Web Service** tugmasini bosing. 2–3 daqiqadan keyin sayt `https://nom.onrender.com` manzilida ochiladi.
+### 5. Internetga joylash (Vercel — bepul)
+Supabase faqat ma'lumotlar bazasi, sayt esa Vercel'da ishlaydi:
+1. https://vercel.com → **Sign Up / Log In** → **Continue with GitHub** (repo egasi bo'lgan **accclaude72-eng** hisobi bilan).
+2. **Add New…** → **Project** → `bestwebsiteqo-shilish-guruhlarga` reposi yonidagi **Import** tugmasi.
+3. **Framework Preset:** `Other`. Build va Output sozlamalariga tegmang (ular `vercel.json` faylida yozilgan).
+4. **Environment Variables** bo'limini oching va 4 ta qiymat qo'shing:
+   | Key | Value |
+   |---|---|
+   | `SUPABASE_URL` | Supabase Project URL |
+   | `SUPABASE_SERVICE_KEY` | Supabase `service_role` (secret) kaliti |
+   | `ADMIN_CODE` | admin panel kodi |
+   | `CEO_PASSWORD` | CEO paneli paroli (kamida 6 belgi) |
+5. **Deploy** tugmasini bosing. 1–2 daqiqadan keyin sayt `https://nom.vercel.app` manzilida ochiladi.
 
-Bepul tariflar haqida bilish kerak bo'lganlar:
-- Render: sayt 15 daqiqa ochilmasa "uxlaydi", keyingi ochilishi ~1 daqiqa oladi.
-- Supabase: loyiha 7 kun umuman ishlatilmasa pauza qilinadi. Supabase panelidan bir tugma bilan qayta yoqiladi.
+GitHub'ga har yangi yuklashda Vercel saytni avtomatik yangilaydi.
+
+Bilish kerak bo'lganlar:
+- Supabase bepul loyihasi 7 kun umuman ishlatilmasa pauza qilinadi. Supabase panelidan bir tugma bilan qayta yoqiladi.
+- Vercel'da rasm hajmi 4 MB gacha bo'lishi kerak (sayt rasmlarni yuklashdan oldin o'zi kichraytiradi).
 
 ---
 
 ## Qanday ishlaydi
-- `server.js` saytni ko'rsatadi va barcha so'rovlarni tekshiradi; `store.js` ma'lumotlarni Supabase'ga yozadi.
+- `server.js` barcha so'rovlarni tekshiradi, `store.js` ma'lumotlarni Supabase'ga yozadi. Vercel'da ular `api/index.js` orqali ishlaydi; kompyuterda `node server.js` bilan.
 - Supabase kalitlari kiritilmagan bo'lsa, sayt ma'lumotlarni `data/db.json` faylida saqlaydi (sinov uchun qulay).
 - Yuklangan rasmlar Supabase Storage'dagi `uploads` papkasiga tushadi.
 - Admin va CEO kodlari faqat shifrlangan (hash) holda saqlanadi; noto'g'ri kodni 15 daqiqada 10 martadan ko'p kiritib bo'lmaydi.

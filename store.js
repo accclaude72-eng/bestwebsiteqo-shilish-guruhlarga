@@ -24,6 +24,8 @@ const B44 = 'https://base44.app/api/apps/6b223e6f5b98c6c2fe043c68/files/mp/publi
 const SB_URL = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
 const SB_KEY = process.env.SUPABASE_SERVICE_KEY || '';
 const USE_SB = !!(SB_URL && SB_KEY);
+const SERVERLESS = !!process.env.VERCEL;
+if (SERVERLESS && !USE_SB) console.error('Vercel: SUPABASE_URL va SUPABASE_SERVICE_KEY sozlanmagan!');
 
 const ENTITIES = ['SiteSettings', 'Course', 'Group', 'Teacher', 'Faq', 'Testimonial', 'Announcement', 'Application', 'ExamResult', 'AdminLog'];
 const TABLE = { SiteSettings: 'site_settings', Course: 'courses', Group: 'study_groups', Teacher: 'teachers', Faq: 'faqs', Testimonial: 'testimonials', Announcement: 'announcements', Application: 'applications', ExamResult: 'exam_results', AdminLog: 'admin_logs' };
@@ -90,7 +92,7 @@ async function loadConfig() {
 
 // ---------- seed (first start only) ----------
 function seedData() {
-  const seed = JSON.parse(fs.readFileSync(path.join(DATA, 'seed.json'), 'utf8'));
+  const seed = JSON.parse(JSON.stringify(require('./data/seed.json')));
   const out = {}; for (const e of ENTITIES) out[e] = seed[e] || [];
   out.ExamResult = (seed.ExamResult || []).map((r, i) => ({
     id: crypto.randomBytes(8).toString('hex'), student_name: r.student_name, image_url: B44 + r.img, exam_type: 'milliy_sertifikat',
@@ -110,10 +112,21 @@ async function loadAll() {
     return;
   }
   const before = writes;
-  const fresh = {};
-  for (const e of ENTITIES) fresh[e] = await sbAll(TABLE[e]);
+  const lists = await Promise.all(ENTITIES.map((e) => sbAll(TABLE[e])));
+  const cfgRows = await sb('GET', 'app_config?select=key,value', undefined, '');
+  loadedAt = Date.now();
   if (writes !== before) return; // a change happened while loading: keep memory, next reload picks it up
-  for (const e of ENTITIES) db[e] = fresh[e];
+  ENTITIES.forEach((e, i) => { db[e] = lists[i]; });
+  config = Object.fromEntries(cfgRows.map((r) => [r.key, r.value]));
+}
+let loadedAt = 0; let refreshing = null;
+// Serverless (Vercel) runs several copies of the site, so re-read Supabase when the copy's data is a few seconds old.
+async function refreshIfStale() {
+  if (!USE_SB) return;
+  const maxAge = SERVERLESS ? 3000 : 30000;
+  if (Date.now() - loadedAt < maxAge) return;
+  if (!refreshing) refreshing = loadAll().finally(() => { refreshing = null; });
+  await refreshing;
 }
 async function init() {
   await loadConfig();
@@ -124,7 +137,6 @@ async function init() {
     console.log('Supabase: boshlang\'ich ma\'lumotlar yuklandi (kurs, guruh, ustoz, 23 natija).');
   }
   if (USE_SB && !config.seeded) await setConfig('seeded', '1');
-  if (USE_SB) setInterval(() => loadAll().catch((e) => console.error('Reload xatosi:', e.message)), 60e3);
 }
 
 // ---------- writes ----------
@@ -147,6 +159,7 @@ async function remove(entity, id) {
   else saveLocal();
 }
 async function nextApplicationNumber() {
+  if (USE_SB) return Number(await sb('POST', 'rpc/next_app_number', {}, '')); // atomic counter in the database
   const n = Math.max(Number(config.app_counter) || 100000, ...db.Application.map((a) => Number(String(a.application_id).replace(/\D/g, '')) || 0)) + 1;
   await setConfig('app_counter', String(n));
   return n;
@@ -165,4 +178,4 @@ async function saveImage(buffer, ext, mime) {
   return `/uploads/${name}`;
 }
 
-module.exports = { db, ENTITIES, USE_SB, init, upsert, remove, nextApplicationNumber, saveImage, hashCode, checkCode, setConfig, getConfig: () => config };
+module.exports = { db, ENTITIES, USE_SB, SERVERLESS, init, refreshIfStale, upsert, remove, nextApplicationNumber, saveImage, hashCode, checkCode, setConfig, getConfig: () => config };
