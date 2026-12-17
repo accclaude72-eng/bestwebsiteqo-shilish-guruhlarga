@@ -24,6 +24,8 @@ const B44 = 'https://base44.app/api/apps/6b223e6f5b98c6c2fe043c68/files/mp/publi
 const SB_URL = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
 const SB_KEY = process.env.SUPABASE_SERVICE_KEY || '';
 const USE_SB = !!(SB_URL && SB_KEY);
+// New Supabase keys (sb_secret_...) go only in the apikey header; legacy service_role JWTs (eyJ...) also as a Bearer token.
+const authHeaders = () => (SB_KEY.startsWith('eyJ') ? { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` } : { apikey: SB_KEY });
 const SERVERLESS = !!process.env.VERCEL;
 if (SERVERLESS && !USE_SB) console.error('Vercel: SUPABASE_URL va SUPABASE_SERVICE_KEY sozlanmagan!');
 
@@ -51,7 +53,7 @@ let config = {};
 async function sb(method, q, body, prefer = 'return=minimal') {
   const res = await fetch(`${SB_URL}/rest/v1/${q}`, {
     method, body: body === undefined ? undefined : JSON.stringify(body),
-    headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': 'application/json', Prefer: prefer },
+    headers: { ...authHeaders(), 'Content-Type': 'application/json', Prefer: prefer },
   });
   const txt = await res.text();
   if (!res.ok) throw new Error(`Supabase ${res.status} (${q.split('?')[0]}): ${txt.slice(0, 300)}`);
@@ -169,7 +171,7 @@ async function nextApplicationNumber() {
 async function saveImage(buffer, ext, mime) {
   const name = `${Date.now()}_${crypto.randomBytes(6).toString('hex')}.${ext}`;
   if (USE_SB) {
-    const res = await fetch(`${SB_URL}/storage/v1/object/uploads/${name}`, { method: 'POST', body: buffer, headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': mime, 'x-upsert': 'true' } });
+    const res = await fetch(`${SB_URL}/storage/v1/object/uploads/${name}`, { method: 'POST', body: buffer, headers: { ...authHeaders(), 'Content-Type': mime, 'x-upsert': 'true' } });
     if (!res.ok) throw new Error(`Storage ${res.status}: ${(await res.text()).slice(0, 200)}`);
     return `${SB_URL}/storage/v1/object/public/uploads/${name}`;
   }

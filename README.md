@@ -22,18 +22,18 @@ Ma'lumotlar **Supabase**da saqlanadi. Saytda email yoki parol bilan ro'yxatdan o
    Bu barcha jadvallarni va rasmlar uchun `uploads` papkasini (bucket) yaratadi, hamda bazani tashqaridan kirishdan yopadi.
 
 ### 3. Kalitlarni oling
-1. **Project Settings** (pastdagi tishli g'ildirak) → **API Keys**. Agar u yerda `service_role` yo'q bo'lsa, **Legacy API Keys** yorlig'ini oching.
+1. **Project Settings** (pastdagi tishli g'ildirak) → **API Keys**.
 2. Ikkita qiymat kerak:
    - **Project URL** (masalan, `https://abcd1234.supabase.co`). U **Project Settings → Data API** bo'limida.
-   - **service_role** kaliti (**Reveal** tugmasini bosing).
+   - **Secret keys** bo'limidagi `sb_secret_...` kaliti (nusxalash tugmasi bilan oling). Bu eski `service_role` kalitining yangi nomi.
 
-> ⚠️ `service_role` kaliti — bazangizning bosh kaliti. Uni hech kimga yubormang, chatga yozmang, GitHub'ga yuklamang. U faqat `.env` faylida va hosting sozlamalarida turadi.
+> ⚠️ Secret key (`sb_secret_...`) — bazangizning bosh kaliti. Uni hech kimga yubormang, chatga yozmang, GitHub'ga yuklamang. U faqat `.env` faylida va hosting sozlamalarida turadi.
 
 ### 4. Kompyuteringizda sinab ko'ring
 `best-academy` papkasidagi `.env` faylini Bloknot bilan oching va to'ldiring:
 ```
 SUPABASE_URL=https://abcd1234.supabase.co
-SUPABASE_SERVICE_KEY=service_role kalitingiz
+SUPABASE_SERVICE_KEY=sb_secret_... kalitingiz
 ADMIN_CODE=admin kodingiz
 CEO_PASSWORD=CEO parolingiz
 ```
@@ -54,7 +54,7 @@ Supabase faqat ma'lumotlar bazasi, sayt esa Vercel'da ishlaydi:
    | Key | Value |
    |---|---|
    | `SUPABASE_URL` | Supabase Project URL |
-   | `SUPABASE_SERVICE_KEY` | Supabase `service_role` (secret) kaliti |
+   | `SUPABASE_SERVICE_KEY` | Supabase **Secret key** (`sb_secret_...`) |
    | `ADMIN_CODE` | admin panel kodi |
    | `CEO_PASSWORD` | CEO paneli paroli (kamida 6 belgi) |
 5. **Deploy** tugmasini bosing. 1–2 daqiqadan keyin sayt `https://nom.vercel.app` manzilida ochiladi.
