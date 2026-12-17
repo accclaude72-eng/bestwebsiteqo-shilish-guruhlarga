@@ -1,0 +1,70 @@
+# Best Academy — sayt, admin panel va CEO panel
+
+Kimyo o'quv markazi sayti (UZ / RU / EN), admin panel (`/admin`) va CEO panel (`/ceo`).
+Ma'lumotlar **Supabase**da saqlanadi. Saytda email yoki parol bilan ro'yxatdan o'tish **yo'q**: admin va CEO panellari faqat maxsus **kod** bilan ochiladi.
+
+---
+
+## Supabase'ga ulash — qadamma-qadam
+
+### 1. Supabase loyihasini yarating
+1. https://supabase.com saytiga kiring → **Start your project** (GitHub hisobingiz bilan kirish mumkin).
+2. **New project** tugmasini bosing:
+   - **Name:** `best-academy`
+   - **Database Password:** kuchli parol o'ylab toping va saqlab qo'ying (bu Supabase bazasining paroli, saytga kirish uchun emas).
+   - **Region:** sizga eng yaqini (masalan, *Central EU (Frankfurt)*).
+3. Loyiha tayyor bo'lishini 1–2 daqiqa kuting.
+
+### 2. Jadvallarni yarating
+1. Chap menyuda **SQL Editor** → **New query**.
+2. `supabase/schema.sql` faylini oching, **hammasini** nusxalab joylashtiring.
+3. **Run** tugmasini bosing. "Success" chiqsa, tayyor.
+   Bu barcha jadvallarni va rasmlar uchun `uploads` papkasini (bucket) yaratadi, hamda bazani tashqaridan kirishdan yopadi.
+
+### 3. Kalitlarni oling
+1. **Project Settings** (pastdagi tishli g'ildirak) → **API Keys**. Agar u yerda `service_role` yo'q bo'lsa, **Legacy API Keys** yorlig'ini oching.
+2. Ikkita qiymat kerak:
+   - **Project URL** (masalan, `https://abcd1234.supabase.co`). U **Project Settings → Data API** bo'limida.
+   - **service_role** kaliti (**Reveal** tugmasini bosing).
+
+> ⚠️ `service_role` kaliti — bazangizning bosh kaliti. Uni hech kimga yubormang, chatga yozmang, GitHub'ga yuklamang. U faqat `.env` faylida va hosting sozlamalarida turadi.
+
+### 4. Kompyuteringizda sinab ko'ring
+`best-academy` papkasidagi `.env` faylini Bloknot bilan oching va to'ldiring:
+```
+SUPABASE_URL=https://abcd1234.supabase.co
+SUPABASE_SERVICE_KEY=service_role kalitingiz
+ADMIN_CODE=admin kodingiz
+CEO_PASSWORD=CEO parolingiz
+```
+Keyin ishga tushiring:
+```powershell
+node server.js
+```
+Ekranda `Ma'lumotlar bazasi: Supabase` yozuvi chiqishi kerak. Birinchi ishga tushishda kurslar, guruh, ustoz va 23 ta natija Supabase'ga avtomatik yuklanadi. Uni **Table Editor** bo'limida ko'rasiz.
+
+`ADMIN_CODE` va `CEO_PASSWORD` faqat birinchi marta ishlatiladi. Keyin ular Supabase'da shifrlangan (hash) holda saqlanadi, ularni CEO paneldagi **"Kirish kodlari"** bo'limida almashtirasiz.
+
+### 5. Internetga joylash (Render.com — bepul)
+Supabase faqat ma'lumotlar bazasi, saytning o'zi Render'da ishlaydi:
+1. Kod GitHub'ga yuklangan bo'lishi kerak.
+2. https://render.com → GitHub bilan kiring → **New +** → **Web Service** → repozitoriyni tanlang.
+3. Sozlamalar:
+   - **Runtime:** Node
+   - **Build Command:** `npm install`
+   - **Start Command:** `node server.js`
+   - **Instance Type:** Free
+4. **Environment Variables** bo'limiga 4 ta qiymatni qo'shing: `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `ADMIN_CODE`, `CEO_PASSWORD`.
+5. **Create Web Service** tugmasini bosing. 2–3 daqiqadan keyin sayt `https://nom.onrender.com` manzilida ochiladi.
+
+Bepul tariflar haqida bilish kerak bo'lganlar:
+- Render: sayt 15 daqiqa ochilmasa "uxlaydi", keyingi ochilishi ~1 daqiqa oladi.
+- Supabase: loyiha 7 kun umuman ishlatilmasa pauza qilinadi. Supabase panelidan bir tugma bilan qayta yoqiladi.
+
+---
+
+## Qanday ishlaydi
+- `server.js` saytni ko'rsatadi va barcha so'rovlarni tekshiradi; `store.js` ma'lumotlarni Supabase'ga yozadi.
+- Supabase kalitlari kiritilmagan bo'lsa, sayt ma'lumotlarni `data/db.json` faylida saqlaydi (sinov uchun qulay).
+- Yuklangan rasmlar Supabase Storage'dagi `uploads` papkasiga tushadi.
+- Admin va CEO kodlari faqat shifrlangan (hash) holda saqlanadi; noto'g'ri kodni 15 daqiqada 10 martadan ko'p kiritib bo'lmaydi.

@@ -1,0 +1,14 @@
+{
+  "name": "best-academy",
+  "version": "1.0.0",
+  "description": "Best Academy — kimyo o'quv markazi sayti, admin panel va CEO panel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

@@ -1,0 +1,95 @@
+{
+  "SiteSettings": [
+    {
+      "id": "settings",
+      "academy_name": "Best Academy",
+      "tagline": "The best or nothing",
+      "phone": "+998 94 288 93 96",
+      "telegram_url": "https://t.me/Hamdamovabbos",
+      "instagram_url": "https://www.instagram.com/abboshakimovich",
+      "instagram_teacher_url": "https://www.instagram.com/ustoz.abbos",
+      "address": "O'quv markazi manzili admin panelda kiritiladi",
+      "footer_note": "Best Academy — kimyo fanini tushunarli va tizimli o'rganish uchun o'quv markazi. The best or nothing.",
+      "theme": "classic",
+      "created_date": "2026-12-16T07:43:06.811Z"
+    }
+  ],
+  "Course": [
+    {
+      "id": "c1",
+      "title": "Kimyo Boshlang'ich daraja (NOLDAN)",
+      "level": "boshlangich",
+      "short_description": "Boshidan o'rgatiladi",
+      "description": "1. Kimyo uchun matematika\n2. Kimyoga kirish\n3. Oksidlanish darajasi va valentlik\n4. Oksid, asos va kislotalarning nomlanishi va tuzilishi\n5. Tuzlarning nomlanishi va tuzilishi\n6. Dastlabki nazariy tushunchalar\n7. Modda miqdori va absolyut massa\n8. Umumiy takrorlash",
+      "teacher_name": "Hamdamov Abbos va yordamchilari",
+      "duration": "2",
+      "schedule": "4 kun 2 soatdan",
+      "price_monthly": 400000,
+      "seats_available": 6,
+      "enrollment_status": "limited",
+      "order": 1,
+      "created_date": "2026-12-16T07:57:47.794Z"
+    }
+  ],
+  "Group": [
+    {
+      "id": "g1",
+      "name": "haftaning toq kunlari",
+      "course_id": "c1",
+      "course_name": "Kimyo Boshlang'ich daraja (NOLDAN)",
+      "teacher_id": "t1",
+      "teacher_name": "Abbos Hamdamov",
+      "schedule": "Dushanba-Chorshanba-Juma-14:00",
+      "seats_total": 20,
+      "seats_taken": 0,
+      "status": "open",
+      "order": 1,
+      "created_date": "2026-12-16T08:03:33.521Z"
+    }
+  ],
+  "Teacher": [
+    {
+      "id": "t1",
+      "full_name": "Abbos Hamdamov",
+      "title": "Kimyo fani o'qituvchisi",
+      "specialization": "Umumiy va organik kimyo",
+      "experience": "",
+      "bio": "Kimyo fanini sodda, tizimli va amaliy tushuntirishga e'tibor qaratadi. Darslar nazariya, masala yechish va muntazam testlar asosida olib boriladi.",
+      "courses": "Boshlang'ich, o'rta va sertifikat kurslari",
+      "photo_url": "https://base44.app/api/apps/6b223e6f5b98c6c2fe043c68/files/mp/public/6b223e6f5b98c6c2fe043c68/68fa4243622c19717edc5e44bce290d7_best-academy-teacher.png",
+      "telegram_url": "https://t.me/Hamdamovabbos",
+      "instagram_url": "https://www.instagram.com/ustoz.abbos",
+      "order": 1,
+      "created_date": "2026-12-16T07:43:06.940Z"
+    }
+  ],
+  "Faq": [],
+  "Testimonial": [],
+  "Announcement": [],
+  "Application": [],
+  "ExamResult": [
+    {"student_name":"Xoljo'rayeva Bodomoy","img":"bee8e674f3ce85dec73f90ca3a8edbb6_bodomoy_page-0001.jpg","exam_date":"2026-01-27","score":71.37,"grade":"A+"},
+    {"student_name":"Musayeva Xulkar","img":"e1ee34fa19cfa8d74c8b37b60710a6be_c578a9ef1374cdbd7384bf028a05fa9a_page-0001.jpg","exam_date":"2025-04-14","score":67.57,"grade":"A"},
+    {"student_name":"Musayeva Xulkar","img":"729b0c1851192e0a83738b617d6cc846_IMG_3592.JPG","exam_date":"2025-04-14","score":67.57,"grade":"A"},
+    {"student_name":"Majidova Bonu","img":"1d5c96f979144675624e0d7bddabddbe_IMG_3585.JPG","exam_date":"2026-03-26","score":65.63,"grade":"A"},
+    {"student_name":"Ibadullayeva Muxlisa","img":"f56249c701c5d65eaea899a7d5d930ce_f10b19ff864cb72a847626b1e7059f6f_page-0001.jpg","exam_date":"2025-02-21","score":64.06,"grade":"B+"},
+    {"student_name":"Abdukarimova Umida","img":"e1b13eed5865176b4289dbb5f4fcfe24_7d0fc248051b64dcec51ae79487d862c_page-0001.jpg","exam_date":"2026-01-27","score":61.08,"grade":"B+"},
+    {"student_name":"Raimqulova Zahro -2-sertifikat","img":"c6c681768bbf9ff8c40ea5ad62f8bc3a_fec010a3d7d677085c5a04878797ad7d_page-0001.jpg","exam_date":"2026-03-26","score":59.75,"grade":"B"},
+    {"student_name":"Ergasheva Ruxshona-2-sertifikat","img":"9b0906e2f0225e8d0d028a0494b94862_58de88c4886167cf78acc778e6f7d49c_page-0001.jpg","exam_date":"2026-03-26","score":55.76,"grade":"B"},
+    {"student_name":"Muxammadiyev Xusan","img":"f36a501643f29a5651e3a98a1cf60a09_cc07557973989a06471245d30b3c9d0c_page-0001.jpg","exam_date":"2026-03-26","score":53.27,"grade":"C+"},
+    {"student_name":"Jo'raboyev Shoxjaxon","img":"118b23751b5bdc10a0e9f074e018b621_97bcb9fbc950779b2e4f8b4b876ee5ac_page-0001.jpg","exam_date":"2026-03-26","score":50.99,"grade":"C+"},
+    {"student_name":"Toshtemirova Husnora -2-sertifikat","img":"4c00768855ce1720999e2bad122e7d2c_da4f9d237b813bf8db6519bde621dd31_page-0001.jpg","exam_date":"2026-03-26","score":50.63,"grade":"C+"},
+    {"student_name":"Raimqulova Zahro","img":"28d5b3a0954339f1f7e34d1c7d7a4180_Zaxro_page-0001.jpg","exam_date":"2026-01-27","score":49.96,"grade":"C"},
+    {"student_name":"Uskanova Guliruxsora","img":"e1126823ba6691cf7c7c3bf061105cd9_69cfb2ef234c023ead113461781334e4_page-0001.jpg","exam_date":"2026-03-26","score":49.69,"grade":"C"},
+    {"student_name":"Abdullayeva Nozima","img":"dd63d381023d88cbb0559245c497c586_73bf658aafbf8a92be46e2c4fa08f3b2_page-0001.jpg","exam_date":"2026-03-26","score":49.42,"grade":"C"},
+    {"student_name":"Normamatova Odinabonu","img":"abbcdfb9acefafaaa1a76ac738d06979_06bd496cf1e97f65199c3cc95dad4198_page-0001.jpg","exam_date":"2026-03-26","score":48.38,"grade":"C"},
+    {"student_name":"Ergasheva Ruxshona","img":"bbceba2b51ee50274a60796b1fd333d2_ruxshona_page-0001.jpg","exam_date":"2026-01-27","score":48.31,"grade":"C"},
+    {"student_name":"Abdullayeva Dilshoda","img":"63b4c7b7d5b93e54ddad9ee4bf65792f_17444c55da7d643da9208a90d2b767b1_page-0001.jpg","exam_date":"2026-03-26","score":48.19,"grade":"C"},
+    {"student_name":"Toshtemirova Husnora","img":"f1822e6e2759e1b5f2c91f180294b893_xusnora_page-0001.jpg","exam_date":"2026-01-27","score":48.14,"grade":"C"},
+    {"student_name":"Rayimova Charos","img":"536b825addf867681865a057ce47ce06_49eb07082ba0dafe4f662995faef731d_page-0001.jpg","exam_date":"2025-11-03","score":47.32,"grade":"C"},
+    {"student_name":"Eshmanova Aziza","img":"a0267b24b549253cbb8781e78e6323eb_106f1fd58f5b48def22a44bb5628659a_page-0001.jpg","exam_date":"2026-03-26","score":47,"grade":"C"},
+    {"student_name":"Karimova Dilorom","img":"cc224202807408aab88a44cf171ecebc_57c1daf1ba904fc4704817e992286c08_page-0001.jpg","exam_date":"2026-03-26","score":46.82,"grade":"C"},
+    {"student_name":"Suvanqulov Abdulaziz","img":"763ef8ce724b0620cded319a1d529a1c_8e21adfc2b98d1e1dfbe1297fedec6c5_page-0001.jpg","exam_date":"2026-03-26","score":46.6,"grade":"C"},
+    {"student_name":"Raximov Fazliddin","img":"9505cf7e2b06ba4a0c3f8eb8ae8a0956_c94cae5feddc75f9f37cd2e7899f8267_page-0001.jpg","exam_date":"2026-03-26","score":46.07,"grade":"C"}
+  ]
+}
