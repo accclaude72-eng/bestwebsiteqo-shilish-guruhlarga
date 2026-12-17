@@ -21,8 +21,13 @@ const B44 = 'https://base44.app/api/apps/6b223e6f5b98c6c2fe043c68/files/mp/publi
   }
 })();
 
-const SB_URL = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
-const SB_KEY = process.env.SUPABASE_SERVICE_KEY || '';
+// Keep only the project address (https://xxx.supabase.co), even if the value was copied with /rest/v1 or other extra parts.
+const SB_URL = (() => {
+  const raw = String(process.env.SUPABASE_URL || '').trim().replace(/^["']+|["']+$/g, '');
+  if (!raw) return '';
+  try { return new URL(/^https?:\/\//.test(raw) ? raw : `https://${raw}`).origin; } catch { return raw.replace(/\/+$/, ''); }
+})();
+const SB_KEY = String(process.env.SUPABASE_SERVICE_KEY || '').trim().replace(/^["']+|["']+$/g, '');
 const USE_SB = !!(SB_URL && SB_KEY);
 // New Supabase keys (sb_secret_...) go only in the apikey header; legacy service_role JWTs (eyJ...) also as a Bearer token.
 const authHeaders = () => (SB_KEY.startsWith('eyJ') ? { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` } : { apikey: SB_KEY });
