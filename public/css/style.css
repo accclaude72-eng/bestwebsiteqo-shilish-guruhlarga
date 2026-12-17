@@ -490,3 +490,26 @@ select.in{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns=
 .proof-ic{width:2.25rem;height:2.25rem;border-radius:999px;display:grid;place-items:center;background:#fff6e5;color:#a5610a;flex-shrink:0}
 .proof b{font-family:var(--font-h);font-weight:800;color:var(--accent-deep)}
 .hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+
+/* promo banner, live proof, mobile action bar */
+.promo{background:linear-gradient(90deg,var(--accent-deep),var(--accent));color:#fff;font-size:.85rem}
+.promo-in{display:flex;align-items:center;gap:.75rem;min-height:2.6rem;padding-top:.35rem;padding-bottom:.35rem}
+.promo-dot{width:.5rem;height:.5rem;border-radius:50%;background:#fff;flex-shrink:0;animation:ping 1.6s infinite}
+.promo-text{flex:1;font-weight:600;line-height:1.3}
+.promo-timer{display:inline-flex;gap:.35rem;align-items:center;font-family:var(--font-m);font-weight:600;background:rgba(0,0,0,.2);border-radius:999px;padding:.2rem .6rem;white-space:nowrap}
+.promo-cta{background:#fff;color:var(--accent-deep);border-radius:999px;padding:.3rem .8rem;font-weight:700;white-space:nowrap}
+.promo-x{color:#fff;opacity:.8;display:grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:999px;flex-shrink:0}
+.promo-x:hover{opacity:1;background:rgba(255,255,255,.15)}
+@media(max-width:640px){.promo-in{flex-wrap:wrap;gap:.4rem .6rem}.promo-text{flex-basis:calc(100% - 3rem);font-size:.8rem}.promo-dot{display:none}}
+body.has-promo .hero{padding-top:9.5rem}
+body.has-promo .page-head{padding-top:10.5rem}
+@media(min-width:1024px){body.has-promo .hero{padding-top:11.5rem}}
+.live-proof{display:flex;gap:.6rem;align-items:center;justify-content:center;margin-bottom:.75rem;font-size:.85rem;font-weight:600;color:#0a7d5a}
+.mob-bar{display:none}
+@media(max-width:767px){
+  .mob-bar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.4rem;position:fixed;left:.6rem;right:.6rem;bottom:.6rem;z-index:45;background:var(--card,#fff);border:1px solid var(--border);border-radius:1.25rem;padding:.4rem;box-shadow:var(--shadow-soft)}
+  .mob-bar a{display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.45rem .25rem;border-radius:.9rem;font-size:.72rem;font-weight:600;color:var(--fg)}
+  .mob-bar a.mob-main{background:var(--accent-btn,var(--navy));color:var(--on-accent,#fff)}
+  .tg-float{display:none}
+  body{padding-bottom:5rem}
+}

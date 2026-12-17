@@ -45,7 +45,7 @@ const COLS = {
   Faq: ['id', 'question', 'answer', 'order', ...T],
   Testimonial: ['id', 'student_name', 'course_name', 'text', 'photo_url', 'is_sample', 'order', ...T],
   Announcement: ['id', 'title', 'body', 'published', ...T],
-  Application: ['id', 'application_id', 'full_name', 'phone', 'course_id', 'course_name', 'group_id', 'group_name', 'level', 'age', 'school', 'comment', 'status', 'payment_status', 'admin_note', 'consent', ...T],
+  Application: ['id', 'application_id', 'full_name', 'phone', 'course_id', 'course_name', 'group_id', 'group_name', 'level', 'age', 'school', 'comment', 'status', 'payment_status', 'admin_note', 'consent', 'source', ...T],
   ExamResult: ['id', 'student_name', 'image_url', 'exam_type', 'course_name', 'exam_date', 'score', 'max_score', 'grade', 'note', ...T],
   AdminLog: ['id', 'role', 'ip', 'ua', 'created_date'],
 };
@@ -189,10 +189,21 @@ function saveLocal() {
     fs.writeFileSync(DB_FILE + '.tmp', JSON.stringify(db, null, 1)); fs.renameSync(DB_FILE + '.tmp', DB_FILE);
   }, 50);
 }
+let noSourceColumn = false; // set when the database has no applications.source column yet (older schema)
 async function upsert(entity, rec) {
   writes++;
-  if (USE_SB) await sb('POST', `${TABLE[entity]}?on_conflict=id`, [pick(entity, rec)], 'resolution=merge-duplicates,return=minimal');
-  else saveLocal();
+  if (!USE_SB) return saveLocal();
+  const row = pick(entity, rec);
+  if (entity === 'Application' && noSourceColumn) delete row.source;
+  try {
+    await sb('POST', `${TABLE[entity]}?on_conflict=id`, [row], 'resolution=merge-duplicates,return=minimal');
+  } catch (e) {
+    if (entity === 'Application' && 'source' in row && /source/.test(e.message)) {
+      noSourceColumn = true; delete row.source;
+      console.warn("applications.source ustuni yo'q — supabase/schema.sql dagi oxirgi qatorni bajaring.");
+      await sb('POST', `${TABLE[entity]}?on_conflict=id`, [row], 'resolution=merge-duplicates,return=minimal');
+    } else throw e;
+  }
 }
 async function remove(entity, id) {
   writes++;

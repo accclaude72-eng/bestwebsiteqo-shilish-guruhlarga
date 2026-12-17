@@ -86,3 +86,6 @@ grant execute on function next_app_number() to service_role;
 grant usage on schema public to service_role;
 grant select, insert, update, delete on all tables in schema public to service_role;
 alter default privileges in schema public grant select, insert, update, delete on tables to service_role;
+
+-- Where each student heard about the academy ("Qayerdan eshitdingiz?" + ad UTM tags)
+alter table applications add column if not exists source text;

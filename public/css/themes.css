@@ -1,0 +1,174 @@
+/* =====================================================================
+   Best Academy — extra site designs (chosen in the CEO panel)
+   Each design changes colours, fonts, corners, shadows and backgrounds.
+   Dark designs also get the "dark" class on <html> (set by site.js).
+   ===================================================================== */
+
+/* ---------- shared rules for dark designs ---------- */
+.dark{--muted:#9fb0c8;--border:rgba(255,255,255,.12);--card:#10151f;--on-accent:#04121f;--shadow-card:0 1px 0 rgba(255,255,255,.04),0 12px 30px -16px rgba(0,0,0,.8);--shadow-soft:0 24px 60px -24px rgba(0,0,0,.9);color-scheme:dark}
+.dark body{color:var(--fg)}
+.dark .card,.dark .acc,.dark .empty,.dark .float-card,.dark .parents .it,.dark .mini-feats>div,.dark .modal,.dark .sheet,.dark .proof,.dark .chip,.dark .btn-outline,.dark .grade,.dark .site-footer,.dark .features,.dark .lang,.dark .menu-btn,.dark .pill,.dark .info,.dark .in,.dark .acc-item{background-color:var(--card);color:var(--fg);border-color:var(--border)}
+.dark .site-header.scrolled{background:color-mix(in srgb,var(--bg) 85%,transparent);border-color:var(--border)}
+.dark .btn-primary,.dark .lang button.on,.dark .chip.on,.dark .pct,.dark .avatar,.dark .toast{background:var(--accent-btn);color:var(--on-accent);border-color:var(--accent-btn)}
+.dark .btn-primary:hover{background:color-mix(in srgb,var(--accent-btn) 85%,#fff)}
+.dark .lang button{color:var(--muted)}
+.dark .tg-float{background:var(--card);border:1px solid var(--border)}
+.dark .parents{background:linear-gradient(135deg,var(--tint-2),var(--card))}
+.dark .final{background:linear-gradient(135deg,var(--tint-2),var(--grad-mid))}
+.dark .btn-white{background:var(--accent-btn);color:var(--on-accent)}
+.dark .res-img.cert,.dark .rec-img.cert{background:#1a1f29}
+.dark .seats{background:var(--tint);color:var(--accent)}
+.dark .in::placeholder{color:#6b7a90}
+.dark select.in option{background:var(--card)}
+.dark .alert{background:#3a1414;border-color:#6b2121;color:#ffb4b4}
+.dark .badge.lvl{background:var(--tint);color:var(--fg)}
+.dark .muted{color:var(--muted)}
+.dark .brand{box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+
+/* preview label (CEO "Ko'rish" button) */
+.theme-preview-bar{position:fixed;left:1rem;bottom:1rem;z-index:95;display:flex;gap:.6rem;align-items:center;background:#111;color:#fff;border-radius:999px;padding:.35rem .5rem .35rem 1rem;font-size:.8rem;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+@media(max-width:767px){.theme-preview-bar{bottom:5.6rem;left:.6rem;right:.6rem;justify-content:space-between}}
+.theme-preview-bar a{background:#fff;color:#111;border-radius:999px;padding:.25rem .7rem;font-weight:700}
+
+/* =====================================================================
+   1. NEON LABORATORIYA — dark, neon glow, grid
+   ===================================================================== */
+[data-theme=neon]{--navy:#e9fff3;--fg:#e9fff3;--accent:#39ff88;--accent-deep:#21e07a;--accent-btn:#39ff88;--cyan:#ff2bd6;--mint:#39ff88;--tint:#0f2a1f;--tint-soft:#0c1712;--tint-2:#0b1d17;--tint-3:#16362a;--cyan-soft:#9dffcb;--surface:#06070d;--bg:#06070d;--card:#0c1118;--grad-mid:#2a0b3d;--font-h:"Space Grotesk",ui-sans-serif,sans-serif;--font-b:"Space Grotesk",ui-sans-serif,sans-serif}
+[data-theme=neon] body{background:radial-gradient(60rem 40rem at 80% -10%,rgba(255,43,214,.18),transparent 60%),radial-gradient(50rem 40rem at 0% 20%,rgba(57,255,136,.12),transparent 60%),linear-gradient(rgba(57,255,136,.05) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(57,255,136,.05) 1px,transparent 1px) 0 0/40px 40px,#06070d}
+[data-theme=neon] .hero-bg{background:transparent}
+[data-theme=neon] .card,[data-theme=neon] .acc{border-color:rgba(57,255,136,.25);box-shadow:0 0 0 1px rgba(57,255,136,.08),0 0 30px -12px rgba(57,255,136,.45)}
+[data-theme=neon] .card:hover{border-color:#ff2bd6;box-shadow:0 0 0 1px rgba(255,43,214,.4),0 0 40px -8px rgba(255,43,214,.55)}
+[data-theme=neon] .grad-text{background:linear-gradient(90deg,#39ff88,#ff2bd6);-webkit-background-clip:text;background-clip:text;text-shadow:none;filter:drop-shadow(0 0 18px rgba(57,255,136,.45))}
+[data-theme=neon] .hero h1{letter-spacing:-.04em}
+[data-theme=neon] .btn-primary{box-shadow:0 0 24px rgba(57,255,136,.55)}
+[data-theme=neon] .eyebrow{color:#ff2bd6;text-shadow:0 0 12px rgba(255,43,214,.6)}
+[data-theme=neon] .ic-box,[data-theme=neon] .features span.ic{background:rgba(57,255,136,.1);color:#39ff88;box-shadow:inset 0 0 0 1px rgba(57,255,136,.35)}
+[data-theme=neon] .final{background:linear-gradient(135deg,#0b1d17,#2a0b3d);border:1px solid rgba(255,43,214,.35)}
+[data-theme=neon] .teacher-photo{box-shadow:0 0 0 1px rgba(57,255,136,.4),0 0 60px -10px rgba(57,255,136,.5)}
+
+/* =====================================================================
+   2. KIMYO DAFTARI — squared notebook paper, handwriting, tape
+   ===================================================================== */
+[data-theme=daftar]{--navy:#1d3a8a;--fg:#1f2a44;--accent:#e23b3b;--accent-deep:#1d3a8a;--cyan:#2f6fe4;--mint:#f2c94c;--tint:#e8eefc;--tint-soft:#f6f8ff;--tint-2:#fbf8ef;--tint-3:#dbe4fb;--cyan-soft:#9db8f5;--surface:#fbf8ef;--bg:#fbf8ef;--muted:#55607a;--border:#d9dfef;--grad-mid:#2f4fae;--font-h:"Caveat",cursive;--font-b:"Nunito",ui-sans-serif,sans-serif}
+[data-theme=daftar] body{background:linear-gradient(90deg,transparent 3.4rem,rgba(226,59,59,.35) 3.4rem,rgba(226,59,59,.35) calc(3.4rem + 2px),transparent calc(3.4rem + 2px)),linear-gradient(rgba(47,111,228,.12) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(47,111,228,.12) 1px,transparent 1px) 0 0/24px 24px,#fbf8ef}
+[data-theme=daftar] .hero-bg{background:transparent}
+[data-theme=daftar] h1,[data-theme=daftar] h2,[data-theme=daftar] .sec-head h2{font-weight:700;letter-spacing:0;line-height:1}
+[data-theme=daftar] .hero h1{font-size:clamp(3rem,8vw,5.5rem)}
+[data-theme=daftar] .sec-head h2,[data-theme=daftar] .page-head h1{font-size:clamp(2.4rem,5vw,3.4rem)}
+[data-theme=daftar] .grad-text{background:none;color:var(--accent);-webkit-text-fill-color:var(--accent);text-decoration:underline wavy rgba(226,59,59,.5);text-underline-offset:.2em}
+[data-theme=daftar] .card{border-radius:.35rem;border:1px solid #d9dfef;box-shadow:2px 3px 0 rgba(31,42,68,.08);position:relative;overflow:visible}
+[data-theme=daftar] .card::before{content:"";position:absolute;top:-.6rem;left:50%;width:5.5rem;height:1.25rem;transform:translateX(-50%) rotate(-2deg);background:rgba(242,201,76,.55);border-left:1px dashed rgba(0,0,0,.08);border-right:1px dashed rgba(0,0,0,.08);pointer-events:none;z-index:2}
+[data-theme=daftar] .grid>.card:nth-child(odd),[data-theme=daftar] .grid>.reveal:nth-child(odd) .card{transform:rotate(-.6deg)}
+[data-theme=daftar] .grid>.card:nth-child(even),[data-theme=daftar] .grid>.reveal:nth-child(even) .card{transform:rotate(.5deg)}
+[data-theme=daftar] .card:hover{transform:rotate(0) translateY(-3px)!important}
+[data-theme=daftar] .btn{border-radius:.5rem;font-weight:800}
+[data-theme=daftar] .btn-primary{background:var(--navy);box-shadow:3px 3px 0 var(--accent)}
+[data-theme=daftar] .eyebrow{color:var(--accent);font-family:"Caveat",cursive;font-size:1.35rem;letter-spacing:.02em;text-transform:none}
+[data-theme=daftar] .final{border-radius:.5rem;background:var(--navy);box-shadow:6px 6px 0 var(--accent)}
+[data-theme=daftar] .final h2{font-size:clamp(2.6rem,5vw,3.6rem)}
+[data-theme=daftar] .teacher-photo{border-radius:.35rem;border:10px solid #fff;box-shadow:3px 6px 18px rgba(0,0,0,.18);transform:rotate(1.5deg)}
+
+/* =====================================================================
+   3. BRUTALIZM — thick black borders, hard shadows, loud colours
+   ===================================================================== */
+[data-theme=brutal]{--navy:#111;--fg:#111;--accent:#111;--accent-deep:#111;--cyan:#ff5ca8;--mint:#ffd400;--tint:#ffd400;--tint-soft:#fff6c2;--tint-2:#fffbe6;--tint-3:#ffe866;--cyan-soft:#ffd400;--surface:#fffbe6;--bg:#fffbe6;--muted:#333;--border:#111;--grad-mid:#111;--font-h:"Archivo Black","Space Grotesk",sans-serif;--font-b:"Space Grotesk",ui-sans-serif,sans-serif;--shadow-card:6px 6px 0 #111;--shadow-soft:8px 8px 0 #111}
+[data-theme=brutal] body{background:#fffbe6}
+[data-theme=brutal] .hero-bg{background:#ffd400;clip-path:polygon(0 0,100% 0,100% 82%,0 100%)}
+[data-theme=brutal] h1,[data-theme=brutal] h2{text-transform:uppercase;letter-spacing:-.02em;font-weight:400}
+[data-theme=brutal] .grad-text{background:#ff5ca8;color:#111;-webkit-text-fill-color:#111;padding:0 .2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+[data-theme=brutal] .card,[data-theme=brutal] .acc,[data-theme=brutal] .features,[data-theme=brutal] .pill,[data-theme=brutal] .proof,[data-theme=brutal] .parents,[data-theme=brutal] .parents .it,[data-theme=brutal] .mini-feats>div,[data-theme=brutal] .float-card,[data-theme=brutal] .empty{border:3px solid #111;border-radius:0;box-shadow:6px 6px 0 #111}
+[data-theme=brutal] .card:hover{transform:translate(-3px,-3px)!important;box-shadow:9px 9px 0 #111!important}
+[data-theme=brutal] .btn{border-radius:0;border:3px solid #111;box-shadow:4px 4px 0 #111;text-transform:uppercase;letter-spacing:.04em}
+[data-theme=brutal] .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #111}
+[data-theme=brutal] .btn-primary{background:#ff5ca8;color:#111}
+[data-theme=brutal] .btn-outline{background:#fff}
+[data-theme=brutal] .ic-box,[data-theme=brutal] .features span.ic{background:#ffd400;color:#111;border:2px solid #111;border-radius:0}
+[data-theme=brutal] .badge,[data-theme=brutal] .seats,[data-theme=brutal] .chip,[data-theme=brutal] .lang,[data-theme=brutal] .lang button{border-radius:0}
+[data-theme=brutal] .badge{border:2px solid #111}
+[data-theme=brutal] .final{border-radius:0;background:#111;border:3px solid #111;box-shadow:10px 10px 0 #ff5ca8}
+[data-theme=brutal] .final .eyebrow{color:#ffd400}
+[data-theme=brutal] .teacher-photo,[data-theme=brutal] .brand,[data-theme=brutal] .in,[data-theme=brutal] .tg-float,[data-theme=brutal] .modal{border-radius:0;border:3px solid #111;box-shadow:6px 6px 0 #111}
+[data-theme=brutal] .eyebrow{color:#111;background:#ffd400;display:inline-block;padding:.15rem .45rem;border:2px solid #111}
+[data-theme=brutal] .res-img.cert{border-bottom:3px solid #111}
+
+/* =====================================================================
+   4. SHISHA — animated colour background, frosted glass
+   ===================================================================== */
+[data-theme=shisha]{--navy:#1e1b4b;--fg:#1e1b4b;--accent:#7c3aed;--accent-deep:#5b21b6;--cyan:#ec4899;--mint:#06b6d4;--tint:rgba(255,255,255,.55);--tint-soft:rgba(255,255,255,.45);--tint-2:#f5f3ff;--tint-3:#ddd6fe;--cyan-soft:#f9a8d4;--surface:#f5f3ff;--bg:#f5f3ff;--muted:#4c4a6e;--border:rgba(255,255,255,.7);--grad-mid:#7c3aed;--font-h:"Sora",ui-sans-serif,sans-serif;--font-b:"Sora",ui-sans-serif,sans-serif}
+[data-theme=shisha] body{background:#eef;position:relative}
+[data-theme=shisha] body::before{content:"";position:fixed;inset:-20%;z-index:-2;background:radial-gradient(30rem 30rem at 15% 20%,#c4b5fd,transparent 60%),radial-gradient(28rem 28rem at 85% 15%,#f9a8d4,transparent 60%),radial-gradient(32rem 32rem at 70% 85%,#67e8f9,transparent 60%),radial-gradient(26rem 26rem at 20% 85%,#fde68a,transparent 60%);filter:blur(30px);animation:glassmove 22s ease-in-out infinite alternate}
+@keyframes glassmove{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(4%,-3%) rotate(8deg)}100%{transform:translate(-3%,4%) rotate(-6deg)}}
+[data-theme=shisha] .hero-bg{background:transparent}
+[data-theme=shisha] .card,[data-theme=shisha] .acc,[data-theme=shisha] .features,[data-theme=shisha] .pill,[data-theme=shisha] .proof,[data-theme=shisha] .parents,[data-theme=shisha] .parents .it,[data-theme=shisha] .mini-feats>div,[data-theme=shisha] .float-card,[data-theme=shisha] .empty,[data-theme=shisha] .site-footer,[data-theme=shisha] .lang{background:rgba(255,255,255,.5);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.75);box-shadow:0 10px 40px -12px rgba(76,29,149,.25)}
+[data-theme=shisha] .card{border-radius:1.75rem}
+[data-theme=shisha] .btn{border-radius:999px}
+[data-theme=shisha] .btn-primary{background:linear-gradient(135deg,#7c3aed,#ec4899);box-shadow:0 10px 30px -8px rgba(236,72,153,.6)}
+[data-theme=shisha] .btn-outline{background:rgba(255,255,255,.55);backdrop-filter:blur(10px)}
+[data-theme=shisha] .grad-text{background:linear-gradient(90deg,#7c3aed,#ec4899,#06b6d4);-webkit-background-clip:text;background-clip:text}
+[data-theme=shisha] .final{background:linear-gradient(135deg,rgba(124,58,237,.85),rgba(236,72,153,.85));backdrop-filter:blur(12px)}
+[data-theme=shisha] .ic-box,[data-theme=shisha] .features span.ic{background:linear-gradient(135deg,rgba(124,58,237,.15),rgba(236,72,153,.15));color:#7c3aed}
+[data-theme=shisha] .site-header.scrolled{background:rgba(255,255,255,.55)}
+
+/* =====================================================================
+   5. DAVRIY JADVAL — periodic-table tiles
+   ===================================================================== */
+[data-theme=davriy]{--navy:#0b3b3a;--fg:#0b2b2a;--accent:#0f766e;--accent-deep:#115e59;--cyan:#f97316;--mint:#facc15;--tint:#ccfbf1;--tint-soft:#f0fdfa;--tint-2:#ecfeff;--tint-3:#99f6e4;--cyan-soft:#fdba74;--surface:#f0fdfa;--bg:#f4fbfa;--muted:#3f5f5c;--border:#b6e3dc;--grad-mid:#0f766e;--font-h:"IBM Plex Sans",ui-sans-serif,sans-serif;--font-b:"IBM Plex Sans",ui-sans-serif,sans-serif;--font-m:"IBM Plex Mono",ui-monospace,monospace}
+[data-theme=davriy] body{background:linear-gradient(rgba(15,118,110,.07) 2px,transparent 2px) 0 0/64px 64px,linear-gradient(90deg,rgba(15,118,110,.07) 2px,transparent 2px) 0 0/64px 64px,#f4fbfa}
+[data-theme=davriy] .hero-bg{background:radial-gradient(40rem 25rem at 85% 0,rgba(249,115,22,.15),transparent 60%)}
+[data-theme=davriy] .card{border-radius:.4rem;border:2px solid var(--accent);box-shadow:none;position:relative}
+[data-theme=davriy] .card::after{content:"C";position:absolute;right:.7rem;top:.45rem;font-family:var(--font-m);font-weight:700;font-size:.85rem;color:var(--accent);opacity:.35;pointer-events:none}
+[data-theme=davriy] .grid>:nth-child(2n) .card::after,[data-theme=davriy] .grid>.card:nth-child(2n)::after{content:"H"}
+[data-theme=davriy] .grid>:nth-child(3n) .card::after,[data-theme=davriy] .grid>.card:nth-child(3n)::after{content:"O"}
+[data-theme=davriy] .grid>:nth-child(4n) .card::after,[data-theme=davriy] .grid>.card:nth-child(4n)::after{content:"Na"}
+[data-theme=davriy] .grid>:nth-child(5n) .card::after,[data-theme=davriy] .grid>.card:nth-child(5n)::after{content:"Cl"}
+[data-theme=davriy] .card:hover{background:#fff7ed;border-color:#f97316}
+[data-theme=davriy] .btn{border-radius:.35rem}
+[data-theme=davriy] .btn-primary{background:var(--accent)}
+[data-theme=davriy] .btn-outline{border:2px solid var(--accent)}
+[data-theme=davriy] .ic-box,[data-theme=davriy] .features span.ic{border-radius:.3rem;background:var(--accent);color:#fff}
+[data-theme=davriy] .grad-text{background:linear-gradient(90deg,#0f766e,#f97316);-webkit-background-clip:text;background-clip:text}
+[data-theme=davriy] .eyebrow::before{content:"6 ";color:#f97316}
+[data-theme=davriy] .final{border-radius:.5rem;background:linear-gradient(135deg,#0b3b3a,#0f766e)}
+[data-theme=davriy] .teacher-photo,[data-theme=davriy] .acc,[data-theme=davriy] .features,[data-theme=davriy] .parents{border-radius:.4rem}
+
+/* =====================================================================
+   6. OLTIN PREMIUM — black & gold, serif
+   ===================================================================== */
+[data-theme=oltin]{--navy:#f3ead3;--fg:#f3ead3;--accent:#d4af37;--accent-deep:#e9c75b;--accent-btn:#d4af37;--cyan:#d4af37;--mint:#f6e27a;--tint:#1d1a12;--tint-soft:#141210;--tint-2:#0e0d0b;--tint-3:#2a2516;--cyan-soft:#e9c75b;--surface:#0b0b0c;--bg:#0b0b0c;--card:#131211;--muted:#b3a98f;--border:rgba(212,175,55,.25);--grad-mid:#2a2312;--font-h:"Playfair Display",Georgia,serif;--font-b:"Inter",ui-sans-serif,sans-serif}
+[data-theme=oltin] body{background:radial-gradient(50rem 30rem at 85% -5%,rgba(212,175,55,.14),transparent 60%),#0b0b0c}
+[data-theme=oltin] .hero-bg{background:transparent}
+[data-theme=oltin] h1,[data-theme=oltin] h2,[data-theme=oltin] h3{font-weight:600;letter-spacing:-.01em}
+[data-theme=oltin] .grad-text{background:linear-gradient(90deg,#b8860b,#f6e27a,#d4af37);-webkit-background-clip:text;background-clip:text;font-style:italic}
+[data-theme=oltin] .card,[data-theme=oltin] .acc{border:1px solid rgba(212,175,55,.3);border-radius:.25rem}
+[data-theme=oltin] .card:hover{border-color:#d4af37}
+[data-theme=oltin] .btn{border-radius:.15rem;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem}
+[data-theme=oltin] .btn-primary{background:linear-gradient(135deg,#b8860b,#f6e27a 50%,#d4af37);color:#14110a}
+[data-theme=oltin] .btn-outline{border:1px solid #d4af37;color:#f3ead3;background:transparent}
+[data-theme=oltin] .eyebrow{color:#d4af37;letter-spacing:.35em}
+[data-theme=oltin] .ic-box,[data-theme=oltin] .features span.ic{background:transparent;color:#d4af37;border:1px solid rgba(212,175,55,.5);border-radius:50%}
+[data-theme=oltin] .final{border-radius:.25rem;border:1px solid rgba(212,175,55,.45);background:linear-gradient(135deg,#14110a,#2a2312)}
+[data-theme=oltin] .final .btn-white{background:linear-gradient(135deg,#b8860b,#f6e27a 50%,#d4af37);color:#14110a}
+[data-theme=oltin] .teacher-photo{border-radius:.25rem;border:1px solid rgba(212,175,55,.5);filter:sepia(.15)}
+[data-theme=oltin] .features,[data-theme=oltin] .parents,[data-theme=oltin] .pill,[data-theme=oltin] .proof{border-radius:.25rem}
+
+/* =====================================================================
+   7. QUVNOQ — bright, bubbly, bouncy
+   ===================================================================== */
+[data-theme=quvnoq]{--navy:#3b0764;--fg:#2e1065;--accent:#ff7a00;--accent-deep:#7c3aed;--cyan:#ff7a00;--mint:#22c55e;--tint:#ffedd5;--tint-soft:#fff7ed;--tint-2:#fff1e6;--tint-3:#fed7aa;--cyan-soft:#fdba74;--surface:#fff7ed;--bg:#fffaf3;--muted:#6b4f7a;--border:#fde2c4;--grad-mid:#7c3aed;--font-h:"Baloo 2",ui-rounded,sans-serif;--font-b:"Nunito",ui-rounded,sans-serif}
+[data-theme=quvnoq] body{background:radial-gradient(circle at 10% 10%,rgba(255,122,0,.12) 0 6rem,transparent 6rem),radial-gradient(circle at 92% 30%,rgba(124,58,237,.10) 0 9rem,transparent 9rem),radial-gradient(circle at 20% 75%,rgba(34,197,94,.10) 0 7rem,transparent 7rem),#fffaf3;background-attachment:fixed}
+[data-theme=quvnoq] .hero-bg{background:transparent}
+[data-theme=quvnoq] h1,[data-theme=quvnoq] h2{font-weight:800;letter-spacing:-.01em}
+[data-theme=quvnoq] .grad-text{background:linear-gradient(90deg,#ff7a00,#ec4899,#7c3aed);-webkit-background-clip:text;background-clip:text}
+[data-theme=quvnoq] .card,[data-theme=quvnoq] .acc,[data-theme=quvnoq] .features,[data-theme=quvnoq] .parents{border-radius:2rem;border:2px solid #fde2c4}
+[data-theme=quvnoq] .card:hover{animation:wobble .5s ease}
+@keyframes wobble{0%,100%{transform:translateY(-4px) rotate(0)}30%{transform:translateY(-6px) rotate(-1deg)}60%{transform:translateY(-3px) rotate(1deg)}}
+[data-theme=quvnoq] .btn{border-radius:999px;font-weight:800}
+[data-theme=quvnoq] .btn-primary{background:#ff7a00;box-shadow:0 6px 0 #c25400}
+[data-theme=quvnoq] .btn-primary:hover{transform:translateY(-3px);box-shadow:0 9px 0 #c25400}
+[data-theme=quvnoq] .btn-outline{border:2px solid #7c3aed;color:#7c3aed}
+[data-theme=quvnoq] .ic-box,[data-theme=quvnoq] .features span.ic{border-radius:50%;background:#ffedd5;color:#ff7a00}
+[data-theme=quvnoq] .grid>:nth-child(3n+2) .ic-box{background:#ede9fe;color:#7c3aed}
+[data-theme=quvnoq] .grid>:nth-child(3n) .ic-box{background:#dcfce7;color:#16a34a}
+[data-theme=quvnoq] .final{border-radius:2.5rem;background:linear-gradient(135deg,#7c3aed,#ec4899,#ff7a00)}
+[data-theme=quvnoq] .teacher-photo{border-radius:3rem;border:6px solid #fff;box-shadow:0 0 0 6px #ff7a00,var(--shadow-soft)}
+[data-theme=quvnoq] .eyebrow{color:#7c3aed;font-weight:700}

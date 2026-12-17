@@ -137,13 +137,15 @@ const head = (title, sub, btn) => `<div class="page-title"><div><h1>${esc(title)
 
 // ---------------- dashboard ----------------
 async function pageDashboard(page) {
-  const [s, recent] = await Promise.all([A('/api/admin/stats'), A('/api/admin/recent')]);
+  const [s, recent, sources] = await Promise.all([A('/api/admin/stats'), A('/api/admin/recent'), A('/api/admin/sources')]);
   const K = [['total', 'Jami arizalar', 'inbox', 'background:#e8f4ff;color:#0a6f86', '/admin/arizalar'], ['new', 'Yangi arizalar', 'clock', 'background:#fff6e5;color:#a5610a', '/admin/arizalar'], ['approved', 'Tasdiqlangan', 'checkc', 'background:#e8fbf3;color:#0a7d5a', '/admin/arizalar'], ['rejected', 'Rad etilgan', 'xc', 'background:#fdecec;color:#a12c2c', '/admin/arizalar'], ['students', "Ro'yxatdagi o'quvchilar", 'users', 'background:#eef2ff;color:#3a4a9f', '/admin/arizalar'], ['courses', 'Kurslar', 'book', 'background:var(--tint);color:var(--accent)', '/admin/kurslar'], ['groups', 'Faol guruhlar', 'users', 'background:#e8fbf3;color:#0a7d5a', '/admin/guruhlar']];
   const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(Date.now() - (6 - i) * 864e5); const key = d.toISOString().slice(0, 10); return { label: `${String(d.getUTCDate()).padStart(2, '0')}.${String(d.getUTCMonth() + 1).padStart(2, '0')}`, count: recent.filter((a) => String(a.created_date).slice(0, 10) === key).length }; });
   page.innerHTML = `${head("Umumiy ko'rinish", "Barcha ko'rsatkichlar bazadagi haqiqiy ma'lumotlardan olinadi.", `<a class="btn btn-primary btn-sm" href="/admin/arizalar" data-nav>Arizalarni ko'rish${ic('arrow')}</a>`)}
     <div class="kpis">${K.map(([k, l, i, st, to]) => `<a class="kpi" href="${to}" data-nav><div class="top"><span class="ic" style="${st}">${ic(i)}</span><span class="real">real ma'lumot</span></div><p class="v">${s[k] ?? 0}</p><p class="l">${l}</p></a>`).join('')}</div>
     <div class="dash-grid"><div class="panel"><h3>So'nggi 7 kundagi arizalar</h3><p class="muted" style="font-size:.8rem">Kunlar bo'yicha kelgan arizalar soni</p>${chartSvg(days)}</div>
-      <div class="panel"><h3>So'nggi arizalar</h3><div style="margin-top:.75rem;display:grid;gap:.25rem">${recent.length ? recent.slice(0, 5).map((a) => `<a class="list-item" href="/admin/arizalar" data-nav><div style="min-width:0"><p style="font-weight:600;font-size:.9rem">${esc(a.full_name)}</p><p class="mono muted" style="font-size:11px">${esc(a.application_id)}</p><p class="muted" style="font-size:.75rem">${esc(a.course_name)} · ${esc(labelOf(KNOW, a.level) || '—')}</p><p class="muted" style="font-size:.72rem">${fmtDateTime(a.created_date)}</p></div><span class="badge st-${a.status}">${STATUS[a.status]}</span></a>`).join('') : `<div class="empty" style="padding:2rem">${ic('inbox', 'icon-lg')}<p class="muted" style="margin-top:.5rem;font-size:.875rem">Hozircha ariza kelmagan.</p></div>`}</div></div></div>`;
+      <div class="panel"><h3>So'nggi arizalar</h3><div style="margin-top:.75rem;display:grid;gap:.25rem">${recent.length ? recent.slice(0, 5).map((a) => `<a class="list-item" href="/admin/arizalar" data-nav><div style="min-width:0"><p style="font-weight:600;font-size:.9rem">${esc(a.full_name)}</p><p class="mono muted" style="font-size:11px">${esc(a.application_id)}</p><p class="muted" style="font-size:.75rem">${esc(a.course_name)} · ${esc(labelOf(KNOW, a.level) || '—')}</p><p class="muted" style="font-size:.72rem">${fmtDateTime(a.created_date)}</p></div><span class="badge st-${a.status}">${STATUS[a.status]}</span></a>`).join('') : `<div class="empty" style="padding:2rem">${ic('inbox', 'icon-lg')}<p class="muted" style="margin-top:.5rem;font-size:.875rem">Hozircha ariza kelmagan.</p></div>`}</div></div></div>
+    <div class="panel" style="margin-top:1rem"><h3>Arizalar qayerdan kelyapti</h3><p class="muted" style="font-size:.8rem">«Qayerdan eshitdingiz?» javoblari va reklama havolalaridagi UTM belgilari bo'yicha</p>
+      <div style="display:grid;gap:.6rem;margin-top:1rem">${sources.length ? (() => { const max = Math.max(...sources.map((x) => x.count)); const total = sources.reduce((a, x) => a + x.count, 0); return sources.map((x) => `<div style="display:grid;grid-template-columns:minmax(8rem,14rem) 1fr 4.5rem;gap:.75rem;align-items:center;font-size:.85rem"><span style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(x.name)}">${esc(x.name)}</span><div class="pbar" style="margin:0"><div style="width:${Math.round((x.count / max) * 100)}%"></div></div><span class="mono muted" style="text-align:right">${x.count} · ${Math.round((x.count / total) * 100)}%</span></div>`).join(''); })() : '<p class="muted" style="font-size:.85rem">Hozircha ma\'lumot yo\'q.</p>'}</div></div>`;
   $$('[data-nav]', page).forEach((a) => (a.onclick = (e) => { e.preventDefault(); go(a.getAttribute('href')); }));
 }
 function chartSvg(days) {
@@ -198,7 +200,7 @@ async function pageApplications(page) {
   $('#refresh').onclick = refresh;
   $('#csv').onclick = () => {
     if (!list.length) return toast("Yuklash uchun ariza yo'q");
-    downloadCsv(`arizalar-${new Date().toISOString().slice(0, 10)}.csv`, [['Ariza raqami', 'Ism va familiya', 'Telefon', 'Kurs', 'Guruh', 'Bilim darajasi', 'Yosh', 'Maktab/universitet', 'Izoh', 'Holat', "To'lov", 'Sana'], ...list.map((a) => [a.application_id, a.full_name, a.phone, a.course_name, a.group_name, labelOf(KNOW, a.level) || a.level, a.age ?? '', a.school, a.comment, STATUS[a.status], PAY[a.payment_status] || '', fmtDateTime(a.created_date)])]);
+    downloadCsv(`arizalar-${new Date().toISOString().slice(0, 10)}.csv`, [['Ariza raqami', 'Ism va familiya', 'Telefon', 'Kurs', 'Guruh', 'Bilim darajasi', 'Yosh', 'Maktab/universitet', 'Izoh', 'Manba', 'Holat', "To'lov", 'Sana'], ...list.map((a) => [a.application_id, a.full_name, a.phone, a.course_name, a.group_name, labelOf(KNOW, a.level) || a.level, a.age ?? '', a.school, a.comment, a.source || '', STATUS[a.status], PAY[a.payment_status] || '', fmtDateTime(a.created_date)])]);
   };
   function openApplication(a) {
     let editing = false; let cur = { ...a };
@@ -216,7 +218,7 @@ async function pageApplications(page) {
           <div class="row2"><div><label class="l">To'lov holati</label><select class="in" data-k="payment_status">${Object.entries(PAY).map(([v, l]) => `<option value="${v}" ${v === (cur.payment_status || 'unpaid') ? 'selected' : ''}>${l}</option>`).join('')}</select></div><div><label class="l">Maktab / universitet</label><input class="in" data-k="school" value="${esc(cur.school || '')}"></div></div>
           <div><label class="l">Qo'shimcha izoh</label><textarea class="in" rows="3" data-k="comment">${esc(cur.comment || '')}</textarea></div>
           <div><label class="l">Admin izohi <span class="opt">(o'quvchi kabinetida ko'rinadi)</span></label><textarea class="in" rows="2" data-k="admin_note">${esc(cur.admin_note || '')}</textarea></div></div>`
-        : `<div class="info-grid">${[['Telefon', `<a href="tel:${esc(String(a.phone).replace(/\s/g, ''))}" class="mono">${esc(a.phone)}</a>`], ['Yosh', esc(a.age ?? '—')], ['Kurs', esc(a.course_name || '—')], ['Guruh', esc(a.group_name || '—')], ['Bilim darajasi', esc(labelOf(KNOW, a.level) || '—')], ['Maktab / universitet', esc(a.school || '—')]].map(([k, v]) => `<div class="info"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('')}</div>
+        : `<div class="info-grid">${[['Telefon', `<a href="tel:${esc(String(a.phone).replace(/\s/g, ''))}" class="mono">${esc(a.phone)}</a>`], ['Yosh', esc(a.age ?? '—')], ['Kurs', esc(a.course_name || '—')], ['Guruh', esc(a.group_name || '—')], ['Bilim darajasi', esc(labelOf(KNOW, a.level) || '—')], ['Maktab / universitet', esc(a.school || '—')], ['Manba (qayerdan eshitgan)', esc(a.source || '—')]].map(([k, v]) => `<div class="info"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('')}</div>
           <div class="info" style="margin-top:.75rem"><div class="k">Qo'shimcha izoh</div><div class="v" style="font-weight:400">${esc(a.comment || '—')}</div></div>
           ${a.admin_note ? `<div class="info" style="margin-top:.75rem;background:#fff9ec;border-color:#ffe0a8"><div class="k" style="color:#a5610a">Admin izohi</div><div class="v" style="font-weight:400">${esc(a.admin_note)}</div></div>` : ''}
           <div style="display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap">${Object.entries(PAY).map(([v, l]) => `<button class="btn btn-sm ${a.payment_status === v ? 'btn-primary' : 'btn-outline'}" data-pay="${v}">${l}</button>`).join('')}</div>`}</div>
@@ -321,10 +323,11 @@ async function pageResults(page) {
 // ---------------- content ----------------
 let TAB = 'faq';
 async function pageContent(page) {
-  page.innerHTML = `${head('Kontent boshqaruvi', "Sayt matnlari, savollar, fikrlar va aloqa ma'lumotlari.")}<div class="tabs">${[['faq', 'Savollar'], ['reviews', 'Fikrlar'], ['news', "E'lonlar"], ['contact', 'Aloqa']].map(([k, l]) => `<button data-tab="${k}" class="${TAB === k ? 'on' : ''}">${l}</button>`).join('')}</div><div id="tabBody"></div>`;
+  page.innerHTML = `${head('Kontent boshqaruvi', "Sayt matnlari, savollar, fikrlar va aloqa ma'lumotlari.")}<div class="tabs">${[['faq', 'Savollar'], ['reviews', 'Fikrlar'], ['news', "E'lonlar"], ['ads', 'Reklama'], ['contact', 'Aloqa']].map(([k, l]) => `<button data-tab="${k}" class="${TAB === k ? 'on' : ''}">${l}</button>`).join('')}</div><div id="tabBody"></div>`;
   $$('[data-tab]', page).forEach((b) => (b.onclick = () => { TAB = b.dataset.tab; pageContent(page); }));
   const body = $('#tabBody'); const reload = () => pageContent(page);
   if (TAB === 'contact') return contactTab(body);
+  if (TAB === 'ads') return adsTab(body);
   const cfg = {
     faq: { entity: 'Faq', note: "Savol-javoblar saytning «Savollar» bo'limida ko'rinadi.", btn: "Savol qo'shish", title: ['Yangi savol', 'Savolni tahrirlash'], empty: "Hozircha savollar qo'shilmagan.", del: 'Savol saytdan olib tashlanadi.',
       fields: [{ name: 'question', label: 'Savol', type: 'text', required: true, placeholder: "Darslar qanday o'tkaziladi?" }, { name: 'answer', label: 'Javob', type: 'textarea', required: true, rows: 4 }, { name: 'order', label: 'Tartib raqami', type: 'number', hint: "Kichik raqam yuqorida ko'rinadi" }],
@@ -363,3 +366,39 @@ async function boot() {
   clearInterval(pollTimer); pollTimer = setInterval(poll, 15000);
 }
 boot();
+
+// ---------------- marketing (Kontent → Reklama) ----------------
+async function adsTab(body) {
+  const m = await A('/api/admin/marketing');
+  const dl = m.mk_promo_deadline ? new Date(m.mk_promo_deadline) : null;
+  const dlLocal = dl && !isNaN(dl) ? new Date(dl.getTime() - dl.getTimezoneOffset() * 6e4).toISOString().slice(0, 16) : '';
+  const site = location.origin;
+  body.innerHTML = `<div style="display:grid;gap:1rem">
+    <div class="panel"><div style="display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap"><div><h3>Aksiya banneri</h3><p class="muted" style="font-size:.8rem">Saytning eng tepasida chiqadigan e'lon (masalan: «Yangi guruhga qabul! Birinchi dars bepul»).</p></div>
+      <label style="display:flex;gap:.6rem;align-items:center;font-weight:600;font-size:.875rem">Yoqilgan <span class="switch"><input type="checkbox" id="mk-on" ${m.mk_promo_on === '1' ? 'checked' : ''}><span></span></span></label></div>
+      <div class="row2" style="margin-top:1rem">
+        <div style="grid-column:1/-1"><label class="l" for="mk-text">Banner matni</label><input class="in" id="mk-text" maxlength="200" value="${esc(m.mk_promo_text)}" placeholder="Yangi guruhga qabul boshlandi! Birinchi dars — bepul"></div>
+        <div><label class="l" for="mk-cta">Tugma matni <span class="opt">(ixtiyoriy)</span></label><input class="in" id="mk-cta" maxlength="40" value="${esc(m.mk_promo_cta)}" placeholder="Joy band qilish"></div>
+        <div><label class="l" for="mk-link">Tugma havolasi</label><input class="in" id="mk-link" value="${esc(m.mk_promo_link || '/royxatdan-otish')}" placeholder="/royxatdan-otish"></div>
+        <div><label class="l" for="mk-dl">Taymer: aksiya tugash vaqti <span class="opt">(ixtiyoriy)</span></label><input class="in" type="datetime-local" id="mk-dl" value="${dlLocal}"><p class="hint">Belgilansa, bannerda «3 kun 04:12:55» ko'rinishidagi teskari sanoq chiqadi.</p></div>
+      </div></div>
+    <div class="panel"><h3>Reklama o'lchash</h3><p class="muted" style="font-size:.8rem">Instagram/Facebook va Google reklamalari qancha ariza olib kelganini ko'rish uchun. Bo'sh qoldirsangiz, hech narsa ulanmaydi.</p>
+      <div class="row2" style="margin-top:1rem">
+        <div><label class="l" for="mk-fb">Meta (Facebook/Instagram) Pixel ID</label><input class="in mono" id="mk-fb" value="${esc(m.mk_fb_pixel)}" placeholder="123456789012345" inputmode="numeric"><p class="hint">Meta Events Manager → Data sources → Pixel ID. Ariza yuborilganda «Lead» hodisasi yuboriladi.</p></div>
+        <div><label class="l" for="mk-ga">Google Analytics ID</label><input class="in mono" id="mk-ga" value="${esc(m.mk_ga_id)}" placeholder="G-XXXXXXXXXX"><p class="hint">Analytics → Admin → Data streams → Measurement ID.</p></div>
+      </div></div>
+    <div class="panel"><h3>Reklama havolalari (UTM)</h3><p class="muted" style="font-size:.8rem">Reklamaga shu havolalarni qo'ying — arizada qaysi reklamadan kelgani avtomatik yoziladi va «Umumiy» sahifasida statistika chiqadi.</p>
+      <div style="display:grid;gap:.5rem;margin-top:.9rem">${[['Instagram reklama', 'instagram', 'paid'], ['Telegram kanal', 'telegram', 'post'], ['Facebook reklama', 'facebook', 'paid'], ['Google', 'google', 'cpc']].map(([n, src, med]) => { const u = `${site}/?utm_source=${src}&utm_medium=${med}&utm_campaign=qabul`; return `<div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap"><span style="min-width:9rem;font-weight:600;font-size:.85rem">${n}</span><code class="mono" style="flex:1;min-width:12rem;font-size:.75rem;background:var(--tint-soft);border:1px solid var(--border);border-radius:.6rem;padding:.45rem .6rem;overflow:auto;white-space:nowrap">${esc(u)}</code><button class="btn btn-outline btn-sm" data-copy="${esc(u)}">${ic('copy')}Nusxa</button></div>`; }).join('')}</div>
+      <p class="hint" style="margin-top:.6rem">utm_campaign qiymatini har bir reklama uchun o'zgartirishingiz mumkin (masalan: <span class="mono">yanvar-aksiya</span>).</p></div>
+    <div style="display:flex;justify-content:flex-end"><button class="btn btn-primary" id="mk-save">${ic('save')}Saqlash</button></div></div>`;
+  $$('[data-copy]', body).forEach((b) => (b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copy); toast('Havola nusxalandi'); } catch { toast("Nusxalab bo'lmadi", 'err'); } }));
+  $('#mk-save').onclick = async () => {
+    const fb = $('#mk-fb').value.trim(); const ga = $('#mk-ga').value.trim();
+    if (fb && !/^\d{6,20}$/.test(fb)) return toast("Pixel ID faqat raqamlardan iborat bo'lishi kerak", 'err');
+    if (ga && !/^(G|UA|AW)-[A-Z0-9-]{4,20}$/i.test(ga)) return toast("Google Analytics ID «G-XXXXXXXXXX» ko'rinishida bo'lishi kerak", 'err');
+    if ($('#mk-on').checked && !$('#mk-text').value.trim()) return toast('Banner matnini kiriting', 'err');
+    const dlv = $('#mk-dl').value;
+    const b = { mk_promo_on: $('#mk-on').checked ? '1' : '', mk_promo_text: $('#mk-text').value, mk_promo_cta: $('#mk-cta').value, mk_promo_link: $('#mk-link').value || '/royxatdan-otish', mk_promo_deadline: dlv ? new Date(dlv).toISOString() : '', mk_fb_pixel: fb, mk_ga_id: ga };
+    try { await A('/api/admin/marketing', { method: 'PUT', body: b }); toast('Reklama sozlamalari saqlandi'); } catch { toast('Saqlashda xatolik yuz berdi', 'err'); }
+  };
+}

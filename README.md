@@ -86,3 +86,15 @@ Har bir yangi ariza kelganda Telegram'ga xabar keladi:
 - Asl sertifikatlar `public/natijalar/` papkasida (to'liq) va `public/natijalar/thumb/` da (kichik nusxa) turadi.
 - Yangi natijalarni admin paneldagi **Natijalar** bo'limidan rasm bilan qo'shasiz; ular Supabase Storage'ga yuklanadi.
 - Saytda sertifikat ustiga bosilsa, to'liq ko'rinishda ochiladi (← → tugmalari bilan almashtiriladi).
+
+## Dizaynlar (CEO panel)
+CEO panelida 12 ta dizayn bor: 5 ta rang mavzusi va 7 ta butunlay boshqa uslub (Neon laboratoriya, Kimyo daftari, Brutalizm, Shisha, Davriy jadval, Oltin premium, Quvnoq).
+- **Ko'rish:** dizayn yangi oynada faqat sizga ko'rsatiladi (sayt o'zgarmaydi).
+- **Qo'llash:** butun sayt shu zahoti yangi dizaynga o'tadi.
+
+## Reklama vositalari (Admin → Kontent → Reklama)
+- **Aksiya banneri:** sayt tepasidagi e'lon, tugma va teskari sanoq taymeri bilan.
+- **Meta Pixel / Google Analytics:** ID kiritilsa, sahifa ko'rishlar va har bir ariza («Lead») reklama tizimiga yuboriladi.
+- **UTM havolalar:** reklamaga tayyor havolalar; ariza qaysi reklamadan kelgani avtomatik yoziladi.
+- **«Qayerdan eshitdingiz?»** savoli va «Umumiy» sahifasida manbalar statistikasi.
+  Buning uchun Supabase'da bir marta bajaring: `alter table applications add column if not exists source text;`

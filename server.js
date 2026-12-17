@@ -134,8 +134,22 @@ async function cascadeNames() {
 }
 
 // ---------- public API ----------
+// Marketing settings (admin → Kontent → Reklama). Stored in app_config, so no database change is needed.
+const MK_KEYS = ['mk_promo_on', 'mk_promo_text', 'mk_promo_cta', 'mk_promo_link', 'mk_promo_deadline', 'mk_fb_pixel', 'mk_ga_id'];
+function marketing() {
+  const c = cfg();
+  const promo = c.mk_promo_on === '1' && c.mk_promo_text ? { text: c.mk_promo_text, cta: c.mk_promo_cta || '', link: /^(\/|https?:\/\/)/i.test(c.mk_promo_link || '') ? c.mk_promo_link : '/royxatdan-otish', deadline: c.mk_promo_deadline || '' } : null;
+  const week = Date.now() - 7 * 864e5;
+  return {
+    promo,
+    fbPixel: /^\d{6,20}$/.test(c.mk_fb_pixel || '') ? c.mk_fb_pixel : '',
+    gaId: /^(G|UA|AW)-[A-Z0-9-]{4,20}$/i.test(c.mk_ga_id || '') ? c.mk_ga_id : '',
+    weekSignups: db.Application.filter((a) => new Date(a.created_date).getTime() >= week).length,
+  };
+}
 function publicData() {
   return {
+    marketing: marketing(),
     settings: settings(),
     courses: [...db.Course].sort(byOrder),
     groups: [...db.Group].sort(byOrder),
@@ -157,6 +171,7 @@ async function notifyTelegram(rec) {
   const token = String(process.env.TELEGRAM_BOT_TOKEN || '').trim(); const chat = String(process.env.TELEGRAM_CHAT_ID || '').trim();
   if (!token || !chat) return;
   const lines = [`🆕 Yangi ariza: ${rec.application_id}`, `👤 ${rec.full_name}`, `📞 ${rec.phone}`, `📚 ${rec.course_name}`, `👥 ${rec.group_name}`];
+  if (rec.source) lines.push(`📣 Manba: ${rec.source}`);
   if (rec.age) lines.push(`🎂 Yosh: ${rec.age}`);
   if (rec.school) lines.push(`🏫 ${rec.school}`);
   if (rec.comment) lines.push(`💬 ${rec.comment}`);
@@ -198,6 +213,7 @@ async function submitApplication(b, ip) {
     course_id: course.id, course_name: course.title, group_id: group.id, group_name: group.name, level: String(b.level).slice(0, 40),
     age: b.age ? Number(b.age) : null, school: String(b.school || '').slice(0, 300), comment: String(b.comment || '').slice(0, 2000),
     status: 'new', payment_status: 'unpaid', admin_note: '', consent: true, created_date: now(),
+    source: [String(b.source || '').trim(), b.utm ? `utm: ${String(b.utm).trim()}` : ''].filter(Boolean).join(' · ').slice(0, 160),
   };
   await store.upsert('Application', rec);
   db.Application.push(rec);
@@ -276,6 +292,22 @@ async function api(req, res, url) {
     if (rest[0] === 'new-count') return send(res, 200, { count: db.Application.filter((a) => a.status === 'new').length, total: db.Application.length });
     if (rest[0] === 'applications' && m === 'GET') return send(res, 200, listApplications(Object.fromEntries(url.searchParams)));
     if (rest[0] === 'recent') return send(res, 200, [...db.Application].sort(byNewest).slice(0, 200));
+    if (rest[0] === 'marketing') {
+      if (m === 'GET') return send(res, 200, Object.fromEntries(MK_KEYS.map((k) => [k, cfg()[k] || ''])));
+      if (m === 'PUT') {
+        const b = await readBody(req, 20000);
+        for (const k of MK_KEYS) if (k in b) await store.setConfig(k, String(b[k] ?? '').trim().slice(0, 300));
+        return send(res, 200, { ok: true });
+      }
+    }
+    if (rest[0] === 'sources') {
+      const counts = {};
+      for (const a of db.Application) {
+        const key = (String(a.source || '').split(' · ')[0] || '').trim() || "Ko'rsatilmagan";
+        counts[key] = (counts[key] || 0) + 1;
+      }
+      return send(res, 200, Object.entries(counts).sort((x, y) => y[1] - x[1]).map(([name, count]) => ({ name, count })));
+    }
     if (rest[0] === 'settings') {
       if (m === 'GET') return send(res, 200, settings());
       if (m === 'PUT') {
@@ -360,7 +392,7 @@ async function api(req, res, url) {
     }
     if (p === '/api/ceo/theme' && m === 'POST') {
       const b = await readBody(req, 10000);
-      if (!['classic', 'midnight', 'emerald', 'royal', 'graphite'].includes(b.theme)) return send(res, 400, { ok: false });
+      if (!['classic', 'midnight', 'emerald', 'royal', 'graphite', 'neon', 'daftar', 'brutal', 'shisha', 'davriy', 'oltin', 'quvnoq'].includes(b.theme)) return send(res, 400, { ok: false });
       await saveSettings({ theme: b.theme });
       return send(res, 200, { ok: true });
     }

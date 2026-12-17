@@ -5,6 +5,13 @@ const THEMES = [
   { id: 'emerald', name: 'Zumrad', hint: 'Yashil va sokin tabiat', swatch: ['#04281f', '#10b981', '#34d399'] },
   { id: 'royal', name: 'Binafsha', hint: 'Hashamatli binafsha', swatch: ['#2a1546', '#a855f7', '#f472b6'] },
   { id: 'graphite', name: 'Grafit', hint: 'Minimal va jiddiy', swatch: ['#111827', '#6b7280', '#9ca3af'] },
+  { id: 'neon', name: 'Neon laboratoriya', hint: "To'q fon, neon nur va setka — zamonaviy, yoshlarga", swatch: ['#06070d', '#39ff88', '#ff2bd6'], isNew: true },
+  { id: 'daftar', name: 'Kimyo daftari', hint: "Katakli daftar, qo'lyozma sarlavhalar, skotch", swatch: ['#fbf8ef', '#1d3a8a', '#e23b3b'], isNew: true },
+  { id: 'brutal', name: 'Brutalizm', hint: "Qalin qora chiziqlar, qattiq soyalar, yorqin sariq", swatch: ['#ffd400', '#111111', '#ff5ca8'], isNew: true },
+  { id: 'shisha', name: 'Shisha', hint: 'Harakatlanuvchi rangli fon, xira shisha kartochkalar', swatch: ['#c4b5fd', '#7c3aed', '#ec4899'], isNew: true },
+  { id: 'davriy', name: 'Davriy jadval', hint: 'Mendeleyev jadvali uslubi, element katakchalari', swatch: ['#f0fdfa', '#0f766e', '#f97316'], isNew: true },
+  { id: 'oltin', name: 'Oltin premium', hint: "Qora va oltin, nafis serif shrift — hashamatli", swatch: ['#0b0b0c', '#d4af37', '#f6e27a'], isNew: true },
+  { id: 'quvnoq', name: 'Quvnoq', hint: "Yorqin ranglar, yumaloq shakllar, sakrovchi tugmalar", swatch: ['#ff7a00', '#7c3aed', '#22c55e'], isNew: true },
 ];
 const STATS = [
   ['users', "Foydalanuvchilar (o'quvchilar)", 'users', 'color:#8fe9ff;background:rgba(143,233,255,.1)'],
@@ -54,8 +61,9 @@ function draw() {
     <main>
       <div class="dstats">${STATS.map(([k, l, i, st]) => `<div class="dstat"><span class="ic" style="${st}">${ic(i)}</span><p class="v">${D.stats[k] ?? 0}</p><p class="l">${l}</p></div>`).join('')}</div>
 
-      ${sec('Sayt dizayni', "Mavzuni tanlang — butun sayt ranglari shu zahoti o'zgaradi.", `<span class="dpill" style="background:rgba(255,255,255,.1);color:#cbd5e1">${ic('palette')}${theme.name}</span>`,
-        `<div class="themes">${THEMES.map((x) => `<button class="theme-btn ${x.id === D.theme ? 'on' : ''}" data-theme-id="${x.id}"><div class="sw">${x.swatch.map((c) => `<span style="background:${c}"></span>`).join('')}${x.id === D.theme ? `<span class="ok">${ic('check')}</span>` : ''}</div><p style="font-weight:700;font-size:.9rem;margin-top:.75rem">${x.name}</p><p style="font-size:11px;color:#94a3b8">${x.hint}</p></button>`).join('')}</div>`)}
+      ${sec('Sayt dizayni', `${THEMES.length} ta dizayn. «Ko'rish» — yangi oynada faqat sizga ko'rsatadi; «Qo'llash» — butun sayt shu zahoti o'zgaradi.`, `<span class="dpill" style="background:rgba(255,255,255,.1);color:#cbd5e1">${ic('palette')}${theme.name}</span>`,
+        `<div class="themes">${THEMES.map((x) => `<div class="theme-btn ${x.id === D.theme ? 'on' : ''}"><div class="sw">${x.swatch.map((c) => `<span style="background:${c}"></span>`).join('')}${x.isNew ? '<span class="dpill" style="margin-left:.4rem;background:rgba(100,255,218,.15);color:#64ffda">yangi</span>' : ''}${x.id === D.theme ? `<span class="ok">${ic('check')}</span>` : ''}</div><p style="font-weight:700;font-size:.9rem;margin-top:.75rem">${x.name}</p><p style="font-size:11px;color:#94a3b8;min-height:2.2em">${x.hint}</p>
+          <div style="display:flex;gap:.4rem;margin-top:.75rem"><a class="dbtn" href="/?theme=${x.id}" target="_blank" rel="noopener">${ic('search')}Ko'rish</a>${x.id === D.theme ? '<span class="dbtn" style="border-color:#64ffda;color:#64ffda">Saytda faol</span>' : `<button class="dbtn" data-theme-id="${x.id}" style="background:#64ffda;color:#04121f;border-color:#64ffda;font-weight:700">${ic('check')}Qo'llash</button>`}</div></div>`).join('')}</div>`)}
 
       ${sec("O'quvchilar (foydalanuvchilar)", `Jami ${D.users.length} ta o'quvchi — arizalardagi telefon raqam bo'yicha.`, `<button class="dbtn" id="csvU">${ic('download')}CSV yuklash</button>`,
         `<div class="search" style="max-width:20rem">${ic('search')}<input class="in sm" id="uq" placeholder="Ism yoki telefon" value="${esc(userQ)}"></div><div class="table-wrap" style="margin-top:1rem"><table class="t"><thead><tr><th>Ism</th><th>Telefon</th><th>Rol</th><th>Arizalar</th><th>Qo'shilgan</th></tr></thead><tbody id="ub"></tbody></table></div>`)}

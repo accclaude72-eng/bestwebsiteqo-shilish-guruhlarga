@@ -1,23 +1,114 @@
 // Public website: home, /kurslar, /natijalar, /royxatdan-otish, /kabinet
 const TEACHER_IMG = 'https://base44.app/api/apps/6b223e6f5b98c6c2fe043c68/files/mp/public/6b223e6f5b98c6c2fe043c68/68fa4243622c19717edc5e44bce290d7_best-academy-teacher.png';
 const LAB_IMG = 'https://media.base44.com/images/public/6b2235308bf1005dd1cf6095/a7ad3790c4ea61765654081ae4899cfa_generated_3069d6ae.png';
+const SOURCES = ['Instagram', 'Telegram', 'Tanishlar / do\'stlar', 'Instagram yoki Facebook reklamasi', 'Google', 'Maktab / o\'qituvchi', 'Boshqa'];
 const NAV = [
   { label: 'Kurslar', href: '/kurslar' }, { label: 'Qanday ishlaydi', href: '/#jarayon' }, { label: 'Ustoz', href: '/#ustoz' },
   { label: 'Natijalar', href: '/natijalar' }, { label: 'Savollar', href: '/#savollar' }, { label: 'Aloqa', href: '/#aloqa' },
 ];
 const EXTRA = { // translations for the student cabinet (new in this version)
-  ru: { "Sertifikatni ko'rish": 'Посмотреть сертификат', 'ta milliy sertifikat natijasi': 'результатов национального сертификата', 'eng yuqorisi': 'лучший', "Juda ko'p ariza yuborildi. Birozdan so'ng qayta urinib ko'ring yoki Telegram orqali yozing.": 'Отправлено слишком много заявок. Попробуйте позже или напишите в Telegram.', 'Arizangiz holatini tekshiring': 'Проверьте статус заявки', "Ariza raqami va telefon raqamingizni kiriting — ariza holati, to'lov va administrator izohini ko'rasiz.": 'Введите номер заявки и телефон — увидите статус, оплату и комментарий администратора.', 'Tekshirish': 'Проверить', 'Ariza topilmadi. Raqamlarni tekshirib qaytadan urinib ko\'ring.': 'Заявка не найдена. Проверьте данные и попробуйте снова.', 'Mening arizalarim': 'Мои заявки', "E'lonlar": 'Объявления', "Hozircha e'lonlar yo'q.": 'Пока объявлений нет.', 'Yangi ariza': 'Новая заявка', 'Ariza yuborilgan': 'Заявка отправлена', 'Guruh tanlanmagan': 'Группа не выбрана', 'Chiqish': 'Выйти', 'Yangi': 'Новая', "Ko'rib chiqilmoqda": 'На рассмотрении', 'Tasdiqlangan': 'Одобрена', 'Rad etilgan': 'Отклонена', "To'lanmagan": 'Не оплачено', 'Kutilmoqda': 'Ожидается', "To'langan": 'Оплачено', "Ariza holati administrator tomonidan yangilanadi. Savollar bo'lsa, Telegram orqali yozing.": 'Статус заявки обновляет администратор. Вопросы — пишите в Telegram.', "Ariza raqami (ixtiyoriy)": 'Номер заявки (необязательно)' },
-  en: { "Sertifikatni ko'rish": 'View certificate', 'ta milliy sertifikat natijasi': 'national certificate results', 'eng yuqorisi': 'best', "Juda ko'p ariza yuborildi. Birozdan so'ng qayta urinib ko'ring yoki Telegram orqali yozing.": 'Too many applications sent. Please try again later or write on Telegram.', 'Arizangiz holatini tekshiring': 'Check your application status', "Ariza raqami va telefon raqamingizni kiriting — ariza holati, to'lov va administrator izohini ko'rasiz.": "Enter your application number and phone to see its status, payment and the administrator's note.", 'Tekshirish': 'Check', 'Ariza topilmadi. Raqamlarni tekshirib qaytadan urinib ko\'ring.': 'Application not found. Check the details and try again.', 'Mening arizalarim': 'My applications', "E'lonlar": 'Announcements', "Hozircha e'lonlar yo'q.": 'No announcements yet.', 'Yangi ariza': 'New application', 'Ariza yuborilgan': 'Submitted', 'Guruh tanlanmagan': 'No group selected', 'Chiqish': 'Sign out', 'Yangi': 'New', "Ko'rib chiqilmoqda": 'Under review', 'Tasdiqlangan': 'Approved', 'Rad etilgan': 'Rejected', "To'lanmagan": 'Unpaid', 'Kutilmoqda': 'Pending', "To'langan": 'Paid', "Ariza holati administrator tomonidan yangilanadi. Savollar bo'lsa, Telegram orqali yozing.": 'The administrator updates the status. Questions? Write on Telegram.', "Ariza raqami (ixtiyoriy)": 'Application number (optional)' },
+  ru: { 'kun': 'дн.', "Qo'ng'iroq": 'Позвонить', 'Biz haqimizda qayerdan eshitdingiz?': 'Откуда вы о нас узнали?', 'Tanlang': 'Выберите', 'Tanishlar / do\'stlar': 'Знакомые / друзья', 'Instagram yoki Facebook reklamasi': 'Реклама в Instagram или Facebook', 'Maktab / o\'qituvchi': 'Школа / учитель', 'Boshqa': 'Другое', 'So\'nggi 7 kunda {n} kishi ariza qoldirdi': 'За последние 7 дней заявку оставили {n} человек', 'kimyodan milliy sertifikat natijalari': 'результаты национального сертификата по химии', 'Ulashish': 'Поделиться', "Sertifikatni ko'rish": 'Посмотреть сертификат', 'ta milliy sertifikat natijasi': 'результатов национального сертификата', 'eng yuqorisi': 'лучший', "Juda ko'p ariza yuborildi. Birozdan so'ng qayta urinib ko'ring yoki Telegram orqali yozing.": 'Отправлено слишком много заявок. Попробуйте позже или напишите в Telegram.', 'Arizangiz holatini tekshiring': 'Проверьте статус заявки', "Ariza raqami va telefon raqamingizni kiriting — ariza holati, to'lov va administrator izohini ko'rasiz.": 'Введите номер заявки и телефон — увидите статус, оплату и комментарий администратора.', 'Tekshirish': 'Проверить', 'Ariza topilmadi. Raqamlarni tekshirib qaytadan urinib ko\'ring.': 'Заявка не найдена. Проверьте данные и попробуйте снова.', 'Mening arizalarim': 'Мои заявки', "E'lonlar": 'Объявления', "Hozircha e'lonlar yo'q.": 'Пока объявлений нет.', 'Yangi ariza': 'Новая заявка', 'Ariza yuborilgan': 'Заявка отправлена', 'Guruh tanlanmagan': 'Группа не выбрана', 'Chiqish': 'Выйти', 'Yangi': 'Новая', "Ko'rib chiqilmoqda": 'На рассмотрении', 'Tasdiqlangan': 'Одобрена', 'Rad etilgan': 'Отклонена', "To'lanmagan": 'Не оплачено', 'Kutilmoqda': 'Ожидается', "To'langan": 'Оплачено', "Ariza holati administrator tomonidan yangilanadi. Savollar bo'lsa, Telegram orqali yozing.": 'Статус заявки обновляет администратор. Вопросы — пишите в Telegram.', "Ariza raqami (ixtiyoriy)": 'Номер заявки (необязательно)' },
+  en: { 'kun': 'd', "Qo'ng'iroq": 'Call', 'Biz haqimizda qayerdan eshitdingiz?': 'How did you hear about us?', 'Tanlang': 'Select', 'Tanishlar / do\'stlar': 'Friends / acquaintances', 'Instagram yoki Facebook reklamasi': 'Instagram or Facebook ad', 'Maktab / o\'qituvchi': 'School / teacher', 'Boshqa': 'Other', 'So\'nggi 7 kunda {n} kishi ariza qoldirdi': '{n} people applied in the last 7 days', 'kimyodan milliy sertifikat natijalari': 'national chemistry certificate results', 'Ulashish': 'Share', "Sertifikatni ko'rish": 'View certificate', 'ta milliy sertifikat natijasi': 'national certificate results', 'eng yuqorisi': 'best', "Juda ko'p ariza yuborildi. Birozdan so'ng qayta urinib ko'ring yoki Telegram orqali yozing.": 'Too many applications sent. Please try again later or write on Telegram.', 'Arizangiz holatini tekshiring': 'Check your application status', "Ariza raqami va telefon raqamingizni kiriting — ariza holati, to'lov va administrator izohini ko'rasiz.": "Enter your application number and phone to see its status, payment and the administrator's note.", 'Tekshirish': 'Check', 'Ariza topilmadi. Raqamlarni tekshirib qaytadan urinib ko\'ring.': 'Application not found. Check the details and try again.', 'Mening arizalarim': 'My applications', "E'lonlar": 'Announcements', "Hozircha e'lonlar yo'q.": 'No announcements yet.', 'Yangi ariza': 'New application', 'Ariza yuborilgan': 'Submitted', 'Guruh tanlanmagan': 'No group selected', 'Chiqish': 'Sign out', 'Yangi': 'New', "Ko'rib chiqilmoqda": 'Under review', 'Tasdiqlangan': 'Approved', 'Rad etilgan': 'Rejected', "To'lanmagan": 'Unpaid', 'Kutilmoqda': 'Pending', "To'langan": 'Paid', "Ariza holati administrator tomonidan yangilanadi. Savollar bo'lsa, Telegram orqali yozing.": 'The administrator updates the status. Questions? Write on Telegram.', "Ariza raqami (ixtiyoriy)": 'Application number (optional)' },
 };
 let DATA = null;
+
+// ---------------- designs (chosen in the CEO panel) ----------------
+const GF = 'https://fonts.googleapis.com/css2?display=swap&family=';
+const THEME_INFO = {
+  classic: {}, midnight: {}, emerald: {}, royal: {}, graphite: {},
+  neon: { dark: true, name: 'Neon laboratoriya', fonts: 'Space+Grotesk:wght@400;500;600;700' },
+  daftar: { name: 'Kimyo daftari', fonts: 'Caveat:wght@600;700&family=Nunito:wght@400;600;700;800' },
+  brutal: { name: 'Brutalizm', fonts: 'Archivo+Black&family=Space+Grotesk:wght@400;500;600;700' },
+  shisha: { name: 'Shisha', fonts: 'Sora:wght@400;500;600;700;800' },
+  davriy: { name: 'Davriy jadval', fonts: 'IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600' },
+  oltin: { dark: true, name: 'Oltin premium', fonts: 'Playfair+Display:ital,wght@0,500;0,600;0,700;1,600' },
+  quvnoq: { name: 'Quvnoq', fonts: 'Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800' },
+};
+function applyTheme() {
+  const q = new URLSearchParams(location.search).get('theme');
+  if (q && THEME_INFO[q]) sessionStorage.setItem('ba-preview-theme', q);
+  if (q === 'off') sessionStorage.removeItem('ba-preview-theme');
+  const preview = sessionStorage.getItem('ba-preview-theme');
+  const id = THEME_INFO[preview] ? preview : (THEME_INFO[S().theme] ? S().theme : 'classic');
+  const info = THEME_INFO[id];
+  document.documentElement.dataset.theme = id;
+  document.documentElement.classList.toggle('dark', !!info.dark);
+  let link = document.getElementById('themeFont');
+  if (info.fonts) {
+    if (!link) { link = document.createElement('link'); link.id = 'themeFont'; link.rel = 'stylesheet'; document.head.appendChild(link); }
+    link.href = GF + info.fonts;
+  } else if (link) link.remove();
+  document.querySelector('.theme-preview-bar')?.remove();
+  if (THEME_INFO[preview]) {
+    const bar = document.createElement('div'); bar.className = 'theme-preview-bar';
+    bar.innerHTML = `<span>Ko'rinish: <b>${esc(info.name || preview)}</b> (faqat sizga)</span><a href="?theme=off">Yopish</a>`;
+    document.body.appendChild(bar);
+  }
+}
 const S = () => (DATA && DATA.settings) || {};
 const tgUrl = () => S().telegram_url || 'https://t.me/Hamdamovabbos';
+
+// ---------------- marketing ----------------
+const MK = () => (DATA && DATA.marketing) || {};
+const promoKey = () => (MK().promo ? MK().promo.text + MK().promo.deadline : '');
+let promoTimer = null;
+function startPromoTimer(deadline) {
+  clearInterval(promoTimer);
+  const end = new Date(deadline).getTime();
+  const tick = () => {
+    const el = $('#promoTimer'); if (!el) return clearInterval(promoTimer);
+    const left = end - Date.now();
+    if (!(left > 0)) { el.textContent = ''; return clearInterval(promoTimer); }
+    const d = Math.floor(left / 864e5), h = Math.floor(left / 36e5) % 24, m = Math.floor(left / 6e4) % 60, sec = Math.floor(left / 1e3) % 60;
+    const p2 = (n) => String(n).padStart(2, '0');
+    el.innerHTML = `${ic('clock')}${d > 0 ? `${d} ${esc(t('kun'))} ` : ''}${p2(h)}:${p2(m)}:${p2(sec)}`;
+  };
+  tick(); promoTimer = setInterval(tick, 1000);
+}
+// Remember ad tags (utm_source / utm_campaign) from the first visit, so the application shows which ad brought the student.
+(function captureUtm() {
+  const q = new URLSearchParams(location.search);
+  const src = q.get('utm_source'); const camp = q.get('utm_campaign'); const med = q.get('utm_medium');
+  if (src) sessionStorage.setItem('ba-utm', [src, med, camp].filter(Boolean).join(' / ').slice(0, 100));
+})();
+// Facebook / Instagram Pixel and Google Analytics, only if their IDs are set in the admin panel.
+const track = { lead() {}, page() {} };
+function setupTracking() {
+  const { fbPixel, gaId } = MK();
+  if (fbPixel && !window.fbq) {
+    !function (f, b, e, v, n, t2, s2) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t2 = b.createElement(e); t2.async = !0; t2.src = v; s2 = b.getElementsByTagName(e)[0]; s2.parentNode.insertBefore(t2, s2); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', fbPixel);
+  }
+  if (gaId && !window.gtag) {
+    const sc = document.createElement('script'); sc.async = true; sc.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`; document.head.appendChild(sc);
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date()); window.gtag('config', gaId, { send_page_view: false });
+  }
+  track.page = () => { if (window.fbq) window.fbq('track', 'PageView'); if (window.gtag) window.gtag('event', 'page_view', { page_path: location.pathname, page_title: document.title }); };
+  track.lead = (course) => { if (window.fbq) window.fbq('track', 'Lead', { content_name: course }); if (window.gtag) window.gtag('event', 'generate_lead', { course }); };
+}
+function renderMobileBar() {
+  let bar = $('#mobBar');
+  if (!bar) { bar = document.createElement('nav'); bar.id = 'mobBar'; bar.className = 'mob-bar'; bar.setAttribute('aria-label', 'Tezkor aloqa'); document.body.appendChild(bar); }
+  const ph = (S().phone || '').replace(/\s/g, '');
+  bar.innerHTML = `${ph ? `<a href="tel:${esc(ph)}">${ic('phone')}<span>${esc(t("Qo'ng'iroq"))}</span></a>` : ''}<a href="${esc(tgUrl())}" target="_blank" rel="noopener noreferrer">${ic('send')}<span>Telegram</span></a><a class="mob-main" href="/royxatdan-otish">${ic('check')}<span>${esc(t('Yozilish'))}</span></a>`;
+  bindLinks(bar);
+}
+
+function shareResult(item) {
+  const url = `${location.origin}/natijalar`;
+  const text = `${item.title.replace(/^#?\d+\.?\s*/, '')} — ${item.sub}. ${S().academy_name || 'Best Academy'}: ${t('kimyodan milliy sertifikat natijalari')}`;
+  if (navigator.share) return navigator.share({ title: S().academy_name || 'Best Academy', text, url }).catch(() => {});
+  window.open(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+}
 
 // ---------------- layout ----------------
 function renderHeader() {
   const navLinks = NAV.map((n) => `<a href="${n.href}">${esc(t(n.label))}</a>`).join('');
   const lang = `<div class="lang">${[['uz', 'UZ', "O'zbekcha"], ['ru', 'RU', 'Русский'], ['en', 'EN', 'English']].map(([c, s, l]) => `<button type="button" data-lang="${c}" aria-label="${l}" class="${I18N.lang === c ? 'on' : ''}">${s}</button>`).join('')}</div>`;
-  $('#header').innerHTML = `<div class="container bar">
+  const promo = MK().promo && sessionStorage.getItem('ba-promo-closed') !== promoKey() ? MK().promo : null;
+  document.body.classList.toggle('has-promo', !!promo);
+  $('#header').innerHTML = `${promo ? `<div class="promo"><div class="container promo-in"><span class="promo-dot"></span><p class="promo-text">${esc(promo.text)}</p>${promo.deadline ? `<span class="promo-timer" id="promoTimer"></span>` : ''}${promo.cta ? `<a class="promo-cta" href="${esc(promo.link)}" data-promo>${esc(promo.cta)} →</a>` : ''}<button type="button" class="promo-x" aria-label="Yopish">${ic('x')}</button></div></div>` : ''}<div class="container bar">
     <a href="/" aria-label="${esc(S().academy_name || 'Best Academy')}">${brandHtml()}</a>
     <nav class="nav" aria-label="Asosiy navigatsiya">${navLinks}</nav>
     <div class="header-right">${lang}
@@ -31,6 +122,10 @@ function renderHeader() {
     <nav style="margin-top:1.5rem">${navLinks}</nav>
     <div style="margin-top:1.5rem;border-top:1px solid var(--border);padding-top:1.5rem"><a class="btn btn-primary btn-block" href="/royxatdan-otish">${esc(t('Guruhga yozilish'))}</a></div></aside>`;
   $('#menuBtn').onclick = () => document.body.classList.add('sheet-open');
+  if (promo) {
+    $('.promo-x').onclick = () => { sessionStorage.setItem('ba-promo-closed', promoKey()); renderHeader(); bindLinks($('#header')); };
+    if (promo.deadline) startPromoTimer(promo.deadline);
+  }
   $$('[data-sheet-close], .sheet a').forEach((el) => el.addEventListener('click', () => document.body.classList.remove('sheet-open')));
   $$('[data-lang]').forEach((b) => (b.onclick = () => { I18N.lang = b.dataset.lang; localStorage.setItem('ba-lang', I18N.lang); document.documentElement.lang = I18N.lang; renderAll(); }));
 }
@@ -160,10 +255,10 @@ function pageHome() {
       <figcaption>${q.photo_url ? `<img src="${esc(q.photo_url)}" alt="" style="width:2.5rem;height:2.5rem;border-radius:999px;object-fit:cover">` : `<span class="avatar">${esc((q.student_name || '?').trim().charAt(0).toUpperCase())}</span>`}<div><p style="font-weight:600;font-size:.9rem">${esc(q.student_name)}</p><p class="muted" style="font-size:.75rem">${esc(q.course_name || '')}</p></div></figcaption></figure>`).join('')}</div>
   </div></section>` : ''}
 
-  <section class="sec" id="savollar"><div class="container faq-grid">
+  ${(DATA.faqs || []).length ? `<section class="sec" id="savollar"><div class="container faq-grid">
     <div class="reveal"><div class="sec-head"><p class="eyebrow">${esc(t('Savol-javob'))}</p><h2>${esc(t("Ko'p beriladigan savollar"))}</h2><p class="d">${esc(t("Javob topilmadimi? Telegram orqali yozing — ustozning o'zi javob beradi."))}</p></div><a class="btn btn-outline" style="margin-top:1.5rem" href="/royxatdan-otish">${esc(t("Ro'yxatdan o'tish"))}</a></div>
     <div class="reveal">${(DATA.faqs || []).length ? `<div class="acc">${DATA.faqs.map((f) => `<div class="acc-item"><button type="button">${esc(f.question)}${ic('down')}</button><div class="ans">${esc(f.answer)}</div></div>`).join('')}</div>` : ''}</div>
-  </div></section>
+  </div></section>` : ''}
 
   <section class="sec" id="aloqa"><div class="container">
     <div class="sec-head reveal"><p class="eyebrow">${esc(t('Aloqa'))}</p><h2>${esc(t("Savolingiz bormi? Bog'laning"))}</h2><p class="d">${esc(t("Kurs, guruh va to'lov bo'yicha savollaringizga tez javob beramiz."))}</p></div>
@@ -210,7 +305,7 @@ async function pageResults() {
           ${r.rank <= 3 ? `<p style="margin-top:.6rem;font-size:.75rem;font-weight:700;color:#a5610a;display:flex;gap:.3rem;align-items:center">${ic('award')}${esc(t('Eng yuqori natija'))}</p>` : ''}</div></article>`).join('')
         : `<div class="empty" style="grid-column:1/-1"><p class="h" style="font-weight:700">${esc(t('Natija topilmadi'))}</p><p class="muted" style="font-size:.9rem;margin-top:.3rem">${esc(t("Filtrlarni o'zgartirib ko'ring yoki boshqa ismni kiriting."))}</p></div>`;
       const items = list.map((r) => ({ src: r.image_url, title: `${r.rank}. ${r.student_name}`, sub: [r.score != null ? `${r.score}${r.max_score ? ' / ' + r.max_score : ''}` : '', r.percent != null ? `${r.percent}%` : '', r.grade || '', fmtDate(r.exam_date)].filter(Boolean).join(' · ') }));
-      $$('[data-lb]').forEach((b) => (b.onclick = () => openLightbox(items, list.findIndex((r) => r.id === b.dataset.lb))));
+      $$('[data-lb]').forEach((b) => (b.onclick = () => openLightbox(items, list.findIndex((r) => r.id === b.dataset.lb), { share: shareResult })));
     };
     const inp = $('#resQ'); if (inp) { inp.value = RES_STATE.q; inp.oninput = () => { RES_STATE.q = inp.value; draw(); }; }
     $$('[data-ef]').forEach((b) => (b.onclick = () => { RES_STATE.filter = b.dataset.ef; $$('[data-ef]').forEach((x) => x.classList.toggle('on', x === b)); draw(); }));
@@ -239,13 +334,13 @@ function pageRegister() {
     <div class="reveal"><p class="eyebrow">${esc(t("Ro'yxatdan o'tish"))}</p><h1>${esc(t('Guruhga yozilish'))}</h1><p>${esc(t("Formani to'ldiring — arizangiz to'g'ridan-to'g'ri akademiya ma'lumotlar bazasiga tushadi. Administrator tasdiqlagach, guruh va dars jadvali haqida bog'lanadi."))}</p>
       <div class="mini-feats">${minis.map(([i, ti, tx]) => `<div><span class="ic-box" style="width:2.25rem;height:2.25rem">${ic(i)}</span><p class="t">${esc(t(ti))}</p><p class="x">${esc(t(tx))}</p></div>`).join('')}</div>
       <div class="card" style="margin-top:1rem;padding:1.25rem"><p class="h" style="font-weight:700">${esc(t('Ota-onalar uchun'))}</p><p class="muted" style="font-size:.85rem;margin-top:.3rem">${esc(t("Dars jadvali, oylik to'lov va ustoz bilan bevosita aloqa — hammasi ochiq. Savollaringizni to'g'ridan-to'g'ri ustozga yuborishingiz mumkin."))}</p><a href="${esc(tgUrl())}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:.75rem;font-weight:600;color:var(--accent);font-size:.875rem">${esc(t("Telegram orqali bog'lanish"))} →</a></div></div>
-    <div class="reveal"><div class="card" style="padding:1.75rem;border-radius:2rem" id="regBox"></div></div>
+    <div class="reveal">${MK().weekSignups >= 3 ? `<p class="live-proof"><span class="dot"></span>${esc(t('So\'nggi 7 kunda {n} kishi ariza qoldirdi', { n: MK().weekSignups }))}</p>` : ''}<div class="card" style="padding:1.75rem;border-radius:2rem" id="regBox"></div></div>
   </div></section>`;
 }
 function setupForm(defCourse, defGroup) {
   const box = $('#regBox'); if (!box) return;
   const courses = DATA.courses || []; const groups = DATA.groups || [];
-  const state = { full_name: '', phone: '+998 ', course_id: courses.some((c) => c.id === defCourse) ? defCourse : '', group_id: '', level: '', age: '', school: '', comment: '', consent: false };
+  const state = { source: '', full_name: '', phone: '+998 ', course_id: courses.some((c) => c.id === defCourse) ? defCourse : '', group_id: '', level: '', age: '', school: '', comment: '', consent: false };
   if (defGroup && groups.some((g) => g.id === defGroup && g.course_id === state.course_id)) state.group_id = defGroup;
   const avail = () => groups.filter((g) => g.course_id === state.course_id && g.status !== 'closed');
   const errMsg = (k, errs) => (errs[k] ? `<p class="ferr">${ic('alert')}${esc(errs[k])}</p>` : '');
@@ -258,6 +353,7 @@ function setupForm(defCourse, defGroup) {
         <div><label class="l" for="group_id">${esc(t('Guruh'))} <span class="req">*</span></label><select class="in ${errs.group_id ? 'err' : ''}" id="group_id" name="group_id" ${!state.course_id || !ag.length ? 'disabled' : ''}><option value="">${esc(state.course_id ? t('Guruhni tanlang') : t('Avval kursni tanlang'))}</option>${ag.map((g) => `<option value="${g.id}" ${g.id === state.group_id ? 'selected' : ''}>${esc(g.name)} · ${esc(g.schedule || '')} · ${Math.max((g.seats_total || 0) - (g.seats_taken || 0), 0)}</option>`).join('')}</select>${errMsg('group_id', errs)}${state.course_id && !ag.length ? `<p class="hint">${esc(t('Bu kurs uchun guruhlar hozircha kiritilmagan.'))}</p>` : ''}</div></div>
       <div class="row2"><div><label class="l" for="level">${esc(t('Bilim darajasi'))} <span class="req">*</span></label><select class="in ${errs.level ? 'err' : ''}" id="level" name="level"><option value="">${esc(t('Darajani tanlang'))}</option>${KNOW.map((k) => `<option value="${k.value}" ${k.value === state.level ? 'selected' : ''}>${esc(t(k.label))}</option>`).join('')}</select>${errMsg('level', errs)}</div>
         <div><label class="l" for="age">${esc(t('Yosh'))} <span class="opt">${esc(t('(ixtiyoriy)'))}</span></label><input class="in ${errs.age ? 'err' : ''}" id="age" name="age" inputmode="numeric" placeholder="${esc(t('Masalan: 17'))}" value="${esc(state.age)}">${errMsg('age', errs)}</div></div>
+      <div><label class="l" for="source">${esc(t('Biz haqimizda qayerdan eshitdingiz?'))} <span class="opt">${esc(t('(ixtiyoriy)'))}</span></label><select class="in" id="source" name="source"><option value="">${esc(t('Tanlang'))}</option>${SOURCES.map((x) => `<option value="${esc(x)}" ${state.source === x ? 'selected' : ''}>${esc(t(x))}</option>`).join('')}</select></div>
       <div><label class="l" for="school">${esc(t('Maktab yoki universitet'))} <span class="opt">${esc(t('(ixtiyoriy)'))}</span></label><input class="in" id="school" name="school" placeholder="${esc(t('Masalan: 12-maktab, 11-sinf'))}" value="${esc(state.school)}"></div>
       <div><label class="l" for="comment">${esc(t("Qo'shimcha izoh"))} <span class="opt">${esc(t('(ixtiyoriy)'))}</span></label><textarea class="in" id="comment" name="comment" rows="3" placeholder="${esc(t("Qulay dars vaqti yoki qo'shimcha savolingiz"))}">${esc(state.comment)}</textarea></div>
       <div class="hp" aria-hidden="true"><label>Website<input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -272,6 +368,7 @@ function setupForm(defCourse, defGroup) {
     $('#course_id', f).onchange = (e) => { state.course_id = e.target.value; state.group_id = ''; draw(); };
     $('#group_id', f).onchange = (e) => (state.group_id = e.target.value);
     $('#level', f).onchange = (e) => (state.level = e.target.value);
+    $('#source', f).onchange = (e) => (state.source = e.target.value);
     $('#consent', f).onchange = (e) => (state.consent = e.target.checked);
     f.onsubmit = async (e) => {
       e.preventDefault();
@@ -286,9 +383,9 @@ function setupForm(defCourse, defGroup) {
       if (Object.keys(errs).length) return draw(errs);
       draw({}, '', true);
       try {
-        const r = await api('/api/apply', { method: 'POST', body: { ...state, website: ($('#website') || {}).value || '', full_name: state.full_name.trim(), age: state.age ? Number(state.age) : null, consent: true } });
+        const r = await api('/api/apply', { method: 'POST', body: { ...state, utm: sessionStorage.getItem('ba-utm') || '', website: ($('#website') || {}).value || '', full_name: state.full_name.trim(), age: state.age ? Number(state.age) : null, consent: true } });
         if (r && r.reason === 'too_many') return draw({}, t("Juda ko'p ariza yuborildi. Birozdan so'ng qayta urinib ko'ring yoki Telegram orqali yozing."));
-        if (r && r.ok) return success(r.applicationId);
+        if (r && r.ok) { track.lead((DATA.courses.find((c) => c.id === state.course_id) || {}).title || ''); return success(r.applicationId); }
         if (r && r.reason === 'duplicate') return draw({}, t("Siz bu kursga allaqachon ariza topshirgansiz ({id}). Administrator tez orada bog'lanadi.", { id: r.applicationId }));
         if (r && (r.reason === 'group_missing' || r.reason === 'course_missing')) return draw({}, t("Tanlangan kurs yoki guruh topilmadi. Sahifani yangilab, qaytadan urinib ko'ring."));
         if (r && r.fields) { const tr = {}; for (const k in r.fields) tr[k] = t(r.fields[k]); return draw(tr); }
@@ -374,6 +471,7 @@ async function renderPage() {
   const md = document.querySelector('meta[name="description"]'); if (md) md.content = DESCS[path] || DESCS['/'];
   $('#app').innerHTML = await fn();
   afterRender();
+  track.page();
   if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) setTimeout(() => el.scrollIntoView(), 30); } else window.scrollTo(0, 0);
 }
 function afterRender() {
@@ -381,7 +479,7 @@ function afterRender() {
   $$('[data-course]').forEach((b) => (b.onclick = () => openCourse(b.dataset.course)));
   $$('.acc-item button').forEach((b) => (b.onclick = () => b.parentElement.classList.toggle('open')));
   const top = (DATA && DATA.topResults) || [];
-  $$('[data-top]').forEach((b) => (b.onclick = () => openLightbox(top.map((r, i) => ({ src: r.image_url, title: `#${i + 1} ${r.student_name}`, sub: [r.score != null ? `${r.score}/${r.max_score}` : '', r.percent != null ? `${r.percent}%` : '', r.grade || ''].filter(Boolean).join(' · ') })), Number(b.dataset.top))));
+  $$('[data-top]').forEach((b) => (b.onclick = () => openLightbox(top.map((r, i) => ({ src: r.image_url, title: `#${i + 1} ${r.student_name}`, sub: [r.score != null ? `${r.score}/${r.max_score}` : '', r.percent != null ? `${r.percent}%` : '', r.grade || ''].filter(Boolean).join(' · ') })), Number(b.dataset.top), { share: shareResult })));
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('shown'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -40px 0px' });
   $$('.reveal').forEach((el) => io.observe(el));
   revealCheck();
@@ -407,7 +505,7 @@ function bindLinks(root) {
   });
   $$('a[href^="#"]', root).forEach((a) => a.addEventListener('click', (e) => { const el = document.getElementById(a.getAttribute('href').slice(1)); if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); } }));
 }
-function renderAll() { renderHeader(); renderFooter(); renderPage(); }
+function renderAll() { renderHeader(); renderFooter(); renderMobileBar(); renderPage(); }
 window.addEventListener('popstate', renderPage);
 window.addEventListener('scroll', () => $('#header').classList.toggle('scrolled', window.scrollY > 12), { passive: true });
 
@@ -416,6 +514,7 @@ window.addEventListener('scroll', () => $('#header').classList.toggle('scrolled'
   await loadI18n();
   for (const l of ['ru', 'en']) I18N.dict[l] = { ...(I18N.dict[l] || {}), ...EXTRA[l] };
   try { DATA = await api('/api/public'); } catch { DATA = { settings: {}, courses: [], groups: [], teachers: [], faqs: [], testimonials: [], topResults: [] }; }
-  document.documentElement.dataset.theme = S().theme || 'classic';
+  applyTheme();
+  setupTracking();
   renderAll();
 })();

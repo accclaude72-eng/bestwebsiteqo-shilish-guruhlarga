@@ -155,11 +155,11 @@ function thumbOf(url) {
   return u.startsWith('/natijalar/') && !u.startsWith('/natijalar/thumb/') ? u.replace('/natijalar/', '/natijalar/thumb/') : u;
 }
 // items: [{ src, title, sub }]; opens a viewer with arrows, keyboard and swipe support
-function openLightbox(items, start = 0) {
+function openLightbox(items, start = 0, opts = {}) {
   if (!items.length) return;
   let i = Math.max(0, Math.min(start, items.length - 1));
   const box = document.createElement('div'); box.className = 'lb'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
-  box.innerHTML = `<div class="lb-top"><span class="lb-count"></span><div class="lb-actions"><a class="lb-btn" target="_blank" rel="noopener" aria-label="Asl rasmni ochish">${ic('download')}</a><button class="lb-btn" data-x aria-label="Yopish">${ic('x', 'icon-lg')}</button></div></div>
+  box.innerHTML = `<div class="lb-top"><span class="lb-count"></span><div class="lb-actions">${opts.share ? `<button class="lb-btn lb-share" aria-label="Ulashish">${ic('send')}</button>` : ''}<a class="lb-btn" target="_blank" rel="noopener" aria-label="Asl rasmni ochish">${ic('download')}</a><button class="lb-btn" data-x aria-label="Yopish">${ic('x', 'icon-lg')}</button></div></div>
     <button class="lb-nav prev" aria-label="Oldingi">${ic('arrow', 'icon-lg')}</button>
     <figure class="lb-stage"><img alt=""><figcaption><p class="lb-title"></p><p class="lb-sub"></p></figcaption></figure>
     <button class="lb-nav next" aria-label="Keyingi">${ic('arrow', 'icon-lg')}</button>`;
@@ -179,6 +179,7 @@ function openLightbox(items, start = 0) {
   const close = () => { box.remove(); document.removeEventListener('keydown', onKey); document.body.style.overflow = ''; };
   const onKey = (e) => { if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); };
   $('[data-x]', box).onclick = close;
+  if (opts.share) $('.lb-share', box).onclick = () => opts.share(items[i]);
   $('.prev', box).onclick = () => go(-1); $('.next', box).onclick = () => go(1);
   box.addEventListener('click', (e) => { if (e.target === box || e.target.classList.contains('lb-stage')) close(); });
   let sx = null;
