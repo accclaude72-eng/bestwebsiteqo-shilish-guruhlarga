@@ -81,13 +81,26 @@ async function setConfig(key, value) {
   if (USE_SB) await sb('POST', 'app_config?on_conflict=key', [{ key, value: String(value) }], 'resolution=merge-duplicates,return=minimal');
   else { fs.mkdirSync(DATA, { recursive: true }); fs.writeFileSync(CONFIG_FILE, JSON.stringify(config, null, 2)); }
 }
+// ADMIN_CODE / CEO_PASSWORD from the environment (Vercel settings or .env) set the codes on first start,
+// and again whenever their value is changed there. A code changed in the CEO panel stays until then.
+const cleanEnv = (v) => String(v || '').trim().replace(/^["']+|["']+$/g, '').trim();
+const envMark = (v) => crypto.createHash('sha256').update(`ba-env:${v}`).digest('hex').slice(0, 16);
+async function applyEnvCodes() {
+  for (const [key, envName] of [['admin_code', 'ADMIN_CODE'], ['ceo_password', 'CEO_PASSWORD']]) {
+    const v = cleanEnv(process.env[envName]);
+    if (!v) continue;
+    if (!config[key] || config[`${key}_env`] !== envMark(v)) {
+      await setConfig(key, hashCode(v));
+      await setConfig(`${key}_env`, envMark(v));
+    }
+  }
+}
 async function loadConfig() {
   if (USE_SB) config = Object.fromEntries((await sb('GET', 'app_config?select=key,value', undefined, '')).map((r) => [r.key, r.value]));
   else config = fs.existsSync(CONFIG_FILE) ? JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8')) : {};
   // migrate old plain-text codes from the first version
   for (const k of ['admin_code', 'ceo_password']) if (config[k] && !String(config[k]).startsWith('s1$')) await setConfig(k, hashCode(config[k]));
-  if (!config.admin_code && process.env.ADMIN_CODE) await setConfig('admin_code', hashCode(process.env.ADMIN_CODE));
-  if (!config.ceo_password && process.env.CEO_PASSWORD) await setConfig('ceo_password', hashCode(process.env.CEO_PASSWORD));
+  await applyEnvCodes();
   if (!config.secret) await setConfig('secret', crypto.randomBytes(32).toString('hex'));
   if (!config.app_counter) await setConfig('app_counter', '100000');
 }
@@ -120,6 +133,7 @@ async function loadAll() {
   if (writes !== before) return; // a change happened while loading: keep memory, next reload picks it up
   ENTITIES.forEach((e, i) => { db[e] = lists[i]; });
   config = Object.fromEntries(cfgRows.map((r) => [r.key, r.value]));
+  await applyEnvCodes();
 }
 let loadedAt = 0; let refreshing = null;
 // Serverless (Vercel) runs several copies of the site, so re-read Supabase when the copy's data is a few seconds old.
