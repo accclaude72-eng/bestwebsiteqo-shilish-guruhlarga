@@ -80,3 +80,9 @@ begin
 end $$;
 revoke execute on function next_app_number() from public, anon, authenticated;
 grant execute on function next_app_number() to service_role;
+
+-- Newer Supabase projects don't grant table access automatically:
+-- allow ONLY the server key (service_role) to use these tables. Public keys still get nothing.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on all tables in schema public to service_role;
+alter default privileges in schema public grant select, insert, update, delete on tables to service_role;
