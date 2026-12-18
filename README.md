@@ -98,3 +98,10 @@ CEO panelida 12 ta dizayn bor: 5 ta rang mavzusi va 7 ta butunlay boshqa uslub (
 - **UTM havolalar:** reklamaga tayyor havolalar; ariza qaysi reklamadan kelgani avtomatik yoziladi.
 - **«Qayerdan eshitdingiz?»** savoli va «Umumiy» sahifasida manbalar statistikasi.
   Buning uchun Supabase'da bir marta bajaring: `alter table applications add column if not exists source text;`
+
+## Dark mode va animatsiyalar
+- **Dark mode:** sarlavhadagi oy/quyosh tugmasi. Tanlov eslab qolinadi; birinchi marta qurilma sozlamasiga qarab ochiladi. Barcha yorug' dizaynlarda ishlaydi (Neon va Oltin o'zi to'q bo'lgani uchun ularda tugma chiqmaydi).
+- **Interaktiv qor:** tugmalar va logotip ustida qor uyumlari; sichqoncha yoki barmoq tegsa qor tushadi, ~9 soniyadan keyin qayta yog'adi. Fonda yengil qor yog'adi. Tashrif buyuruvchi ❄ tugmasi bilan o'chira oladi.
+- **Kolba maskot** (kompyuterda), **kirish animatsiyasi**, tugmalarda to'lqin effekti, ariza yuborilganda uchqunlar, bosh sahifada aurora nurlar.
+- Admin → Kontent → Reklama → **Sayt effektlari**: qor, maskot va kirish animatsiyasini butun sayt uchun yoqish/o'chirish.
+- Telefon yoki kompyuterda «Harakatni kamaytirish» (reduce motion) yoqilgan bo'lsa, animatsiyalar o'z-o'zidan to'xtatiladi.

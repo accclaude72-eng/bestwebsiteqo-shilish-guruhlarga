@@ -172,3 +172,39 @@
 [data-theme=quvnoq] .final{border-radius:2.5rem;background:linear-gradient(135deg,#7c3aed,#ec4899,#ff7a00)}
 [data-theme=quvnoq] .teacher-photo{border-radius:3rem;border:6px solid #fff;box-shadow:0 0 0 6px #ff7a00,var(--shadow-soft)}
 [data-theme=quvnoq] .eyebrow{color:#7c3aed;font-weight:700}
+
+/* =====================================================================
+   DARK MODE (visitor's moon button). Works on top of every light design.
+   ===================================================================== */
+html.dm{--bg:#0a111e;--surface:#0a111e;--card:#111a2b;--fg:#e6edf7;--navy:#e6edf7;--muted:#9aa8bd;--border:rgba(255,255,255,.1);--tint:color-mix(in srgb,var(--accent) 20%,#111a2b);--tint-soft:#0e1626;--tint-2:#0c1524;--tint-3:color-mix(in srgb,var(--accent) 32%,#111a2b);--accent-btn:var(--cyan);--on-accent:#04121f;--grad-mid:#10243d;--shadow-card:0 1px 0 rgba(255,255,255,.04),0 12px 30px -16px rgba(0,0,0,.8);--shadow-soft:0 24px 60px -24px rgba(0,0,0,.9);color-scheme:dark}
+html.dm body{background:var(--bg)}
+html.dm .icon-toggle{background:var(--card);border-color:var(--border);color:var(--fg)}
+html.dm .accent-text,html.dm .eyebrow{color:color-mix(in srgb,var(--accent) 70%,#fff)}
+html.dm .grad-text{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 60%,#fff),var(--cyan));-webkit-background-clip:text;background-clip:text}
+html.dm[data-theme=graphite]{--accent-btn:#e5e7eb}
+html.dm[data-theme=midnight]{--accent-btn:#a5b4fc}
+html.dm[data-theme=daftar]{--accent-btn:#9db8f5;--fg:#e8ecf7;--navy:#e8ecf7}
+html.dm[data-theme=daftar] body{background:linear-gradient(90deg,transparent 3.4rem,rgba(226,59,59,.35) 3.4rem,rgba(226,59,59,.35) calc(3.4rem + 2px),transparent calc(3.4rem + 2px)),linear-gradient(rgba(157,184,245,.08) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(157,184,245,.08) 1px,transparent 1px) 0 0/24px 24px,#0e1424}
+html.dm[data-theme=daftar] .final{background:#16224a}
+html.dm[data-theme=daftar] .teacher-photo{border-color:#1d2740}
+html.dm[data-theme=brutal]{--card:#151515;--bg:#0d0d0d;--accent-btn:#ff5ca8}
+html.dm[data-theme=brutal] body{background:#0d0d0d}
+html.dm[data-theme=brutal] .hero-bg{background:#2b2600}
+html.dm[data-theme=brutal] .card,html.dm[data-theme=brutal] .acc,html.dm[data-theme=brutal] .features,html.dm[data-theme=brutal] .pill,html.dm[data-theme=brutal] .proof,html.dm[data-theme=brutal] .parents,html.dm[data-theme=brutal] .parents .it,html.dm[data-theme=brutal] .mini-feats>div,html.dm[data-theme=brutal] .float-card,html.dm[data-theme=brutal] .empty,html.dm[data-theme=brutal] .btn,html.dm[data-theme=brutal] .teacher-photo,html.dm[data-theme=brutal] .in,html.dm[data-theme=brutal] .modal{border-color:#f1f1f1;box-shadow:6px 6px 0 #ff5ca8}
+html.dm[data-theme=brutal] .grad-text{background:#ff5ca8;color:#111;-webkit-text-fill-color:#111}
+html.dm[data-theme=brutal] .eyebrow{color:#111}
+html.dm[data-theme=brutal] .btn-outline{background:#151515}
+html.dm[data-theme=shisha] body{background:#0d0b1e}
+html.dm[data-theme=shisha] body::before{opacity:.45}
+html.dm[data-theme=shisha] .card,html.dm[data-theme=shisha] .acc,html.dm[data-theme=shisha] .features,html.dm[data-theme=shisha] .pill,html.dm[data-theme=shisha] .proof,html.dm[data-theme=shisha] .parents,html.dm[data-theme=shisha] .parents .it,html.dm[data-theme=shisha] .mini-feats>div,html.dm[data-theme=shisha] .float-card,html.dm[data-theme=shisha] .empty,html.dm[data-theme=shisha] .site-footer,html.dm[data-theme=shisha] .lang{background:rgba(20,18,45,.55);border-color:rgba(255,255,255,.14)}
+html.dm[data-theme=davriy] body{background:linear-gradient(rgba(45,212,191,.06) 2px,transparent 2px) 0 0/64px 64px,linear-gradient(90deg,rgba(45,212,191,.06) 2px,transparent 2px) 0 0/64px 64px,#08141a}
+html.dm[data-theme=davriy] .card{border-color:#14b8a6}
+html.dm[data-theme=davriy] .card:hover{background:#1a1408;border-color:#f97316}
+html.dm[data-theme=davriy] .ic-box,html.dm[data-theme=davriy] .features span.ic{background:#14b8a6;color:#04121f}
+html.dm[data-theme=quvnoq] body{background:radial-gradient(circle at 10% 10%,rgba(255,122,0,.16) 0 6rem,transparent 6rem),radial-gradient(circle at 92% 30%,rgba(124,58,237,.18) 0 9rem,transparent 9rem),#140d1f;background-attachment:fixed}
+html.dm[data-theme=quvnoq] .card,html.dm[data-theme=quvnoq] .acc,html.dm[data-theme=quvnoq] .features,html.dm[data-theme=quvnoq] .parents{border-color:rgba(255,122,0,.3)}
+html.dm[data-theme=quvnoq] .teacher-photo{border-color:#140d1f}
+html.dm .mascot svg{filter:drop-shadow(0 10px 20px rgba(0,0,0,.6))}
+/* dark: white labels on photos */
+.dark .teacher-photo .tag,.dark .teach .ph .tag,.dark .why-img .cap,.dark .rank:not(.r1):not(.r2):not(.r3){background:rgba(10,17,30,.88);color:#e6edf7}
+.dark .why-img .cap .h{color:#fff}

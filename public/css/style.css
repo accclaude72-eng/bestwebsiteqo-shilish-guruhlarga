@@ -513,3 +513,63 @@ body.has-promo .page-head{padding-top:10.5rem}
   .tg-float{display:none}
   body{padding-bottom:5rem}
 }
+
+/* ================= EFFECTS (fx.js) ================= */
+.snow-canvas{position:fixed;inset:0;z-index:55;pointer-events:none}
+.icon-toggle{width:2.5rem;height:2.5rem;border-radius:999px;border:1px solid color-mix(in srgb,var(--navy) 12%,transparent);background:rgba(255,255,255,.8);display:grid;place-items:center;color:var(--navy);transition:transform .25s,background .2s}
+.icon-toggle:hover{transform:rotate(-12deg) scale(1.05)}
+.icon-toggle.off{opacity:.45}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.25;transform:scale(0);animation:ripple .65s ease-out forwards;pointer-events:none;z-index:-1}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+.spark{position:fixed;z-index:120;pointer-events:none;box-shadow:0 0 8px currentColor}
+/* intro */
+.intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(40rem 30rem at 50% 45%,color-mix(in srgb,var(--cyan) 25%,var(--bg)),var(--bg));transition:opacity .6s ease,visibility .6s}
+.intro.out{opacity:0;visibility:hidden}
+.intro-logo{position:relative;overflow:hidden;border-radius:1.25rem;animation:introIn .9s cubic-bezier(.2,1.3,.3,1) both}
+.intro-logo .brand{transform:scale(1.6);margin:1.6rem 2.6rem}
+.intro-shine{position:absolute;inset:-20%;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.9) 50%,transparent 65%);transform:translateX(-120%);animation:introShine 1.1s .45s ease-in-out forwards}
+.intro-orbit{position:absolute;width:15rem;height:15rem;animation:spin 6s linear infinite}
+.intro-orbit span{position:absolute;inset:0;border:2px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:50%}
+.intro-orbit span:nth-child(2){transform:rotate(60deg) scaleY(.38)}.intro-orbit span:nth-child(3){transform:rotate(-60deg) scaleY(.38)}.intro-orbit span:nth-child(1){transform:scaleY(.38)}
+@keyframes introIn{from{opacity:0;transform:scale(.6) translateY(14px)}to{opacity:1;transform:none}}
+@keyframes introShine{to{transform:translateX(120%)}}
+/* aurora behind the hero */
+.aurora{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.aurora i{position:absolute;width:38rem;height:38rem;border-radius:50%;filter:blur(80px);opacity:.35;mix-blend-mode:multiply}
+.dark .aurora i{mix-blend-mode:screen;opacity:.28}
+.aurora i:nth-child(1){background:var(--cyan);top:-12rem;right:-8rem;animation:aur1 18s ease-in-out infinite alternate}
+.aurora i:nth-child(2){background:var(--mint);top:4rem;left:-14rem;animation:aur2 22s ease-in-out infinite alternate}
+.aurora i:nth-child(3){background:var(--accent);bottom:-18rem;left:30%;width:30rem;height:30rem;animation:aur3 26s ease-in-out infinite alternate}
+@keyframes aur1{to{transform:translate(-10rem,6rem) scale(1.15)}}
+@keyframes aur2{to{transform:translate(12rem,-4rem) scale(1.2)}}
+@keyframes aur3{to{transform:translate(-8rem,-6rem) scale(.85)}}
+[data-theme=brutal] .aurora,[data-theme=daftar] .aurora,[data-theme=davriy] .aurora{display:none}
+/* flask mascot */
+.mascot{position:fixed;left:1.25rem;bottom:1rem;z-index:45;cursor:pointer;user-select:none;transform:translateY(160%);transition:transform .8s cubic-bezier(.2,1.4,.4,1);outline:none}
+.mascot.m-show{transform:none}
+.mascot svg{display:block;animation:mFloat 3.2s ease-in-out infinite;transform-origin:50% 100%;filter:drop-shadow(0 10px 16px rgba(10,25,47,.25))}
+.mascot .m-shadow{fill:rgba(10,25,47,.18);animation:mShadow 3.2s ease-in-out infinite;transform-origin:60px 146px}
+.mascot .m-eyes{animation:mBlink 4.5s infinite;transform-origin:60px 104px}
+.mascot .m-liquid{animation:mWave 2.4s linear infinite}
+.mascot .m-b1{animation:mBub 2.2s ease-in infinite}.mascot .m-b2{animation:mBub 2.8s .6s ease-in infinite}.mascot .m-b3{animation:mBub 3.1s 1.2s ease-in infinite}
+.mascot .m-arm-r{transform-origin:96px 96px}
+.mascot:hover .m-arm-r,.mascot.talking .m-arm-r{animation:mWaveArm .5s ease-in-out infinite alternate}
+.mascot.poke svg{animation:mPoke .45s ease-out}
+.mascot:hover .m-mouth{d:path("M51 117q9 10 18 0")}
+.m-bubble{position:absolute;left:5rem;bottom:4.8rem;width:max-content;max-width:15rem;background:var(--card,#fff);color:var(--fg);border:1px solid var(--border);border-radius:1rem 1rem 1rem .25rem;padding:.6rem .8rem;font-size:.8rem;font-weight:600;line-height:1.35;box-shadow:var(--shadow-soft);opacity:0;transform:translateY(8px) scale(.9);transform-origin:0 100%;transition:.25s;pointer-events:none}
+.mascot.talking .m-bubble{opacity:1;transform:none;pointer-events:auto}
+.m-cta{display:inline-block;margin-top:.4rem;color:var(--accent);font-weight:800}
+.m-x{position:absolute;right:-.3rem;top:-.2rem;width:1.4rem;height:1.4rem;border-radius:999px;background:var(--card,#fff);border:1px solid var(--border);color:var(--muted);font-size:.9rem;line-height:1;display:grid;place-items:center;opacity:0;transition:opacity .2s}
+.mascot:hover .m-x,.mascot:focus-visible .m-x{opacity:1}
+@keyframes mFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes mShadow{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.75);opacity:.6}}
+@keyframes mBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes mWave{from{transform:translateX(0)}to{transform:translateX(-60px)}}
+@keyframes mBub{0%{transform:translateY(0);opacity:0}20%{opacity:.85}100%{transform:translateY(-42px);opacity:0}}
+@keyframes mWaveArm{from{transform:rotate(0)}to{transform:rotate(-28deg)}}
+@keyframes mPoke{0%{transform:scale(1)}30%{transform:scale(1.15,.85)}60%{transform:scale(.92,1.08)}100%{transform:scale(1)}}
+@media(max-width:899px){.mascot{display:none}}
+@media(prefers-reduced-motion:reduce){.aurora i,.mascot svg,.mascot .m-liquid,.intro-orbit{animation:none!important}}
+/* phones: the bottom bar already has "Yozilish", keep the header uncluttered */
+@media(max-width:767px){.site-header .header-right .btn.mob-only{display:none!important}.site-header .bar{gap:.5rem}.icon-toggle{width:2.4rem;height:2.4rem}}

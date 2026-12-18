@@ -135,7 +135,7 @@ async function cascadeNames() {
 
 // ---------- public API ----------
 // Marketing settings (admin → Kontent → Reklama). Stored in app_config, so no database change is needed.
-const MK_KEYS = ['mk_promo_on', 'mk_promo_text', 'mk_promo_cta', 'mk_promo_link', 'mk_promo_deadline', 'mk_fb_pixel', 'mk_ga_id'];
+const MK_KEYS = ['mk_promo_on', 'mk_promo_text', 'mk_promo_cta', 'mk_promo_link', 'mk_promo_deadline', 'mk_fb_pixel', 'mk_ga_id', 'mk_fx_snow_off', 'mk_fx_mascot_off', 'mk_fx_intro_off'];
 function marketing() {
   const c = cfg();
   const promo = c.mk_promo_on === '1' && c.mk_promo_text ? { text: c.mk_promo_text, cta: c.mk_promo_cta || '', link: /^(\/|https?:\/\/)/i.test(c.mk_promo_link || '') ? c.mk_promo_link : '/royxatdan-otish', deadline: c.mk_promo_deadline || '' } : null;
@@ -145,6 +145,7 @@ function marketing() {
     fbPixel: /^\d{6,20}$/.test(c.mk_fb_pixel || '') ? c.mk_fb_pixel : '',
     gaId: /^(G|UA|AW)-[A-Z0-9-]{4,20}$/i.test(c.mk_ga_id || '') ? c.mk_ga_id : '',
     weekSignups: db.Application.filter((a) => new Date(a.created_date).getTime() >= week).length,
+    fx: { snow: c.mk_fx_snow_off !== '1', mascot: c.mk_fx_mascot_off !== '1', intro: c.mk_fx_intro_off !== '1' },
   };
 }
 function publicData() {

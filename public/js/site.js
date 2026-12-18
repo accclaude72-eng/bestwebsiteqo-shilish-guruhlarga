@@ -7,8 +7,8 @@ const NAV = [
   { label: 'Natijalar', href: '/natijalar' }, { label: 'Savollar', href: '/#savollar' }, { label: 'Aloqa', href: '/#aloqa' },
 ];
 const EXTRA = { // translations for the student cabinet (new in this version)
-  ru: { 'kun': 'дн.', "Qo'ng'iroq": 'Позвонить', 'Biz haqimizda qayerdan eshitdingiz?': 'Откуда вы о нас узнали?', 'Tanlang': 'Выберите', 'Tanishlar / do\'stlar': 'Знакомые / друзья', 'Instagram yoki Facebook reklamasi': 'Реклама в Instagram или Facebook', 'Maktab / o\'qituvchi': 'Школа / учитель', 'Boshqa': 'Другое', 'So\'nggi 7 kunda {n} kishi ariza qoldirdi': 'За последние 7 дней заявку оставили {n} человек', 'kimyodan milliy sertifikat natijalari': 'результаты национального сертификата по химии', 'Ulashish': 'Поделиться', "Sertifikatni ko'rish": 'Посмотреть сертификат', 'ta milliy sertifikat natijasi': 'результатов национального сертификата', 'eng yuqorisi': 'лучший', "Juda ko'p ariza yuborildi. Birozdan so'ng qayta urinib ko'ring yoki Telegram orqali yozing.": 'Отправлено слишком много заявок. Попробуйте позже или напишите в Telegram.', 'Arizangiz holatini tekshiring': 'Проверьте статус заявки', "Ariza raqami va telefon raqamingizni kiriting — ariza holati, to'lov va administrator izohini ko'rasiz.": 'Введите номер заявки и телефон — увидите статус, оплату и комментарий администратора.', 'Tekshirish': 'Проверить', 'Ariza topilmadi. Raqamlarni tekshirib qaytadan urinib ko\'ring.': 'Заявка не найдена. Проверьте данные и попробуйте снова.', 'Mening arizalarim': 'Мои заявки', "E'lonlar": 'Объявления', "Hozircha e'lonlar yo'q.": 'Пока объявлений нет.', 'Yangi ariza': 'Новая заявка', 'Ariza yuborilgan': 'Заявка отправлена', 'Guruh tanlanmagan': 'Группа не выбрана', 'Chiqish': 'Выйти', 'Yangi': 'Новая', "Ko'rib chiqilmoqda": 'На рассмотрении', 'Tasdiqlangan': 'Одобрена', 'Rad etilgan': 'Отклонена', "To'lanmagan": 'Не оплачено', 'Kutilmoqda': 'Ожидается', "To'langan": 'Оплачено', "Ariza holati administrator tomonidan yangilanadi. Savollar bo'lsa, Telegram orqali yozing.": 'Статус заявки обновляет администратор. Вопросы — пишите в Telegram.', "Ariza raqami (ixtiyoriy)": 'Номер заявки (необязательно)' },
-  en: { 'kun': 'd', "Qo'ng'iroq": 'Call', 'Biz haqimizda qayerdan eshitdingiz?': 'How did you hear about us?', 'Tanlang': 'Select', 'Tanishlar / do\'stlar': 'Friends / acquaintances', 'Instagram yoki Facebook reklamasi': 'Instagram or Facebook ad', 'Maktab / o\'qituvchi': 'School / teacher', 'Boshqa': 'Other', 'So\'nggi 7 kunda {n} kishi ariza qoldirdi': '{n} people applied in the last 7 days', 'kimyodan milliy sertifikat natijalari': 'national chemistry certificate results', 'Ulashish': 'Share', "Sertifikatni ko'rish": 'View certificate', 'ta milliy sertifikat natijasi': 'national certificate results', 'eng yuqorisi': 'best', "Juda ko'p ariza yuborildi. Birozdan so'ng qayta urinib ko'ring yoki Telegram orqali yozing.": 'Too many applications sent. Please try again later or write on Telegram.', 'Arizangiz holatini tekshiring': 'Check your application status', "Ariza raqami va telefon raqamingizni kiriting — ariza holati, to'lov va administrator izohini ko'rasiz.": "Enter your application number and phone to see its status, payment and the administrator's note.", 'Tekshirish': 'Check', 'Ariza topilmadi. Raqamlarni tekshirib qaytadan urinib ko\'ring.': 'Application not found. Check the details and try again.', 'Mening arizalarim': 'My applications', "E'lonlar": 'Announcements', "Hozircha e'lonlar yo'q.": 'No announcements yet.', 'Yangi ariza': 'New application', 'Ariza yuborilgan': 'Submitted', 'Guruh tanlanmagan': 'No group selected', 'Chiqish': 'Sign out', 'Yangi': 'New', "Ko'rib chiqilmoqda": 'Under review', 'Tasdiqlangan': 'Approved', 'Rad etilgan': 'Rejected', "To'lanmagan": 'Unpaid', 'Kutilmoqda': 'Pending', "To'langan": 'Paid', "Ariza holati administrator tomonidan yangilanadi. Savollar bo'lsa, Telegram orqali yozing.": 'The administrator updates the status. Questions? Write on Telegram.', "Ariza raqami (ixtiyoriy)": 'Application number (optional)' },
+  ru: { 'Tungi rejim': 'Тёмная тема', "Yorug' rejim": 'Светлая тема', 'Qor': 'Снег', "Qorni o'chirish": 'Выключить снег', 'Qorni yoqish': 'Включить снег', "Salom! Kimyoni birga o'rganamizmi? 🧪": 'Привет! Изучим химию вместе? 🧪', 'Bilasizmi? Suv molekulasi H₂O — 2 ta vodorod va 1 ta kislorod.': 'Знаете? Молекула воды H₂O — 2 атома водорода и 1 кислорода.', "Natijalar sahifasida o'quvchilarimizning sertifikatlari bor! 🏆": 'На странице результатов — сертификаты наших учеников! 🏆', "Birinchi qadam — ro'yxatdan o'tish. 1 daqiqa vaqt oladi!": 'Первый шаг — запись. Это займёт 1 минуту!', "Oltin belgisi Au — lotincha «aurum» so'zidan. ✨": 'Символ золота Au — от латинского «aurum». ✨', 'Savolingiz bormi? Telegram orqali yozing — ustoz javob beradi.': 'Есть вопрос? Пишите в Telegram — ответит преподаватель.', 'Bum! 💥 Mana bu haqiqiy kimyoviy reaksiya!': 'Бум! 💥 Вот это настоящая химическая реакция!', 'kun': 'дн.', "Qo'ng'iroq": 'Позвонить', 'Biz haqimizda qayerdan eshitdingiz?': 'Откуда вы о нас узнали?', 'Tanlang': 'Выберите', 'Tanishlar / do\'stlar': 'Знакомые / друзья', 'Instagram yoki Facebook reklamasi': 'Реклама в Instagram или Facebook', 'Maktab / o\'qituvchi': 'Школа / учитель', 'Boshqa': 'Другое', 'So\'nggi 7 kunda {n} kishi ariza qoldirdi': 'За последние 7 дней заявку оставили {n} человек', 'kimyodan milliy sertifikat natijalari': 'результаты национального сертификата по химии', 'Ulashish': 'Поделиться', "Sertifikatni ko'rish": 'Посмотреть сертификат', 'ta milliy sertifikat natijasi': 'результатов национального сертификата', 'eng yuqorisi': 'лучший', "Juda ko'p ariza yuborildi. Birozdan so'ng qayta urinib ko'ring yoki Telegram orqali yozing.": 'Отправлено слишком много заявок. Попробуйте позже или напишите в Telegram.', 'Arizangiz holatini tekshiring': 'Проверьте статус заявки', "Ariza raqami va telefon raqamingizni kiriting — ariza holati, to'lov va administrator izohini ko'rasiz.": 'Введите номер заявки и телефон — увидите статус, оплату и комментарий администратора.', 'Tekshirish': 'Проверить', 'Ariza topilmadi. Raqamlarni tekshirib qaytadan urinib ko\'ring.': 'Заявка не найдена. Проверьте данные и попробуйте снова.', 'Mening arizalarim': 'Мои заявки', "E'lonlar": 'Объявления', "Hozircha e'lonlar yo'q.": 'Пока объявлений нет.', 'Yangi ariza': 'Новая заявка', 'Ariza yuborilgan': 'Заявка отправлена', 'Guruh tanlanmagan': 'Группа не выбрана', 'Chiqish': 'Выйти', 'Yangi': 'Новая', "Ko'rib chiqilmoqda": 'На рассмотрении', 'Tasdiqlangan': 'Одобрена', 'Rad etilgan': 'Отклонена', "To'lanmagan": 'Не оплачено', 'Kutilmoqda': 'Ожидается', "To'langan": 'Оплачено', "Ariza holati administrator tomonidan yangilanadi. Savollar bo'lsa, Telegram orqali yozing.": 'Статус заявки обновляет администратор. Вопросы — пишите в Telegram.', "Ariza raqami (ixtiyoriy)": 'Номер заявки (необязательно)' },
+  en: { 'Tungi rejim': 'Dark mode', "Yorug' rejim": 'Light mode', 'Qor': 'Snow', "Qorni o'chirish": 'Turn snow off', 'Qorni yoqish': 'Turn snow on', "Salom! Kimyoni birga o'rganamizmi? 🧪": "Hi! Shall we learn chemistry together? 🧪", 'Bilasizmi? Suv molekulasi H₂O — 2 ta vodorod va 1 ta kislorod.': 'Did you know? A water molecule H₂O has 2 hydrogen atoms and 1 oxygen.', "Natijalar sahifasida o'quvchilarimizning sertifikatlari bor! 🏆": "Our students' certificates are on the Results page! 🏆", "Birinchi qadam — ro'yxatdan o'tish. 1 daqiqa vaqt oladi!": 'First step — sign up. It takes 1 minute!', "Oltin belgisi Au — lotincha «aurum» so'zidan. ✨": 'The symbol for gold, Au, comes from Latin «aurum». ✨', 'Savolingiz bormi? Telegram orqali yozing — ustoz javob beradi.': 'Have a question? Write on Telegram — the teacher will answer.', 'Bum! 💥 Mana bu haqiqiy kimyoviy reaksiya!': 'Boom! 💥 Now that is a real chemical reaction!', 'kun': 'd', "Qo'ng'iroq": 'Call', 'Biz haqimizda qayerdan eshitdingiz?': 'How did you hear about us?', 'Tanlang': 'Select', 'Tanishlar / do\'stlar': 'Friends / acquaintances', 'Instagram yoki Facebook reklamasi': 'Instagram or Facebook ad', 'Maktab / o\'qituvchi': 'School / teacher', 'Boshqa': 'Other', 'So\'nggi 7 kunda {n} kishi ariza qoldirdi': '{n} people applied in the last 7 days', 'kimyodan milliy sertifikat natijalari': 'national chemistry certificate results', 'Ulashish': 'Share', "Sertifikatni ko'rish": 'View certificate', 'ta milliy sertifikat natijasi': 'national certificate results', 'eng yuqorisi': 'best', "Juda ko'p ariza yuborildi. Birozdan so'ng qayta urinib ko'ring yoki Telegram orqali yozing.": 'Too many applications sent. Please try again later or write on Telegram.', 'Arizangiz holatini tekshiring': 'Check your application status', "Ariza raqami va telefon raqamingizni kiriting — ariza holati, to'lov va administrator izohini ko'rasiz.": "Enter your application number and phone to see its status, payment and the administrator's note.", 'Tekshirish': 'Check', 'Ariza topilmadi. Raqamlarni tekshirib qaytadan urinib ko\'ring.': 'Application not found. Check the details and try again.', 'Mening arizalarim': 'My applications', "E'lonlar": 'Announcements', "Hozircha e'lonlar yo'q.": 'No announcements yet.', 'Yangi ariza': 'New application', 'Ariza yuborilgan': 'Submitted', 'Guruh tanlanmagan': 'No group selected', 'Chiqish': 'Sign out', 'Yangi': 'New', "Ko'rib chiqilmoqda": 'Under review', 'Tasdiqlangan': 'Approved', 'Rad etilgan': 'Rejected', "To'lanmagan": 'Unpaid', 'Kutilmoqda': 'Pending', "To'langan": 'Paid', "Ariza holati administrator tomonidan yangilanadi. Savollar bo'lsa, Telegram orqali yozing.": 'The administrator updates the status. Questions? Write on Telegram.', "Ariza raqami (ixtiyoriy)": 'Application number (optional)' },
 };
 let DATA = null;
 
@@ -24,6 +24,18 @@ const THEME_INFO = {
   oltin: { dark: true, name: 'Oltin premium', fonts: 'Playfair+Display:ital,wght@0,500;0,600;0,700;1,600' },
   quvnoq: { name: 'Quvnoq', fonts: 'Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800' },
 };
+// Visitor's light/dark choice (moon button). Default follows the device setting.
+const isDarkMode = () => { const m = localStorage.getItem('ba-mode'); return m ? m === 'dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); };
+const themeIsDark = () => !!(THEME_INFO[document.documentElement.dataset.theme] || {}).dark;
+function toggleMode() { localStorage.setItem('ba-mode', isDarkMode() ? 'light' : 'dark'); applyTheme(); renderHeader(); }
+const snowAllowed = () => !(MK().fx && MK().fx.snow === false);
+const snowOn = () => snowAllowed() && localStorage.getItem('ba-snow') !== 'off';
+function toggleSnow() { localStorage.setItem('ba-snow', snowOn() ? 'off' : 'on'); startFx(); renderHeader(); }
+function startFx() {
+  if (typeof FX === 'undefined') return;
+  if (snowOn()) FX.Snow.start(); else FX.Snow.stop();
+  if (!(MK().fx && MK().fx.mascot === false)) FX.Mascot.start(); else FX.Mascot.stop();
+}
 function applyTheme() {
   const q = new URLSearchParams(location.search).get('theme');
   if (q && THEME_INFO[q]) sessionStorage.setItem('ba-preview-theme', q);
@@ -31,8 +43,10 @@ function applyTheme() {
   const preview = sessionStorage.getItem('ba-preview-theme');
   const id = THEME_INFO[preview] ? preview : (THEME_INFO[S().theme] ? S().theme : 'classic');
   const info = THEME_INFO[id];
+  const userDark = !info.dark && isDarkMode();
   document.documentElement.dataset.theme = id;
-  document.documentElement.classList.toggle('dark', !!info.dark);
+  document.documentElement.classList.toggle('dm', userDark);
+  document.documentElement.classList.toggle('dark', !!info.dark || userDark);
   let link = document.getElementById('themeFont');
   if (info.fonts) {
     if (!link) { link = document.createElement('link'); link.id = 'themeFont'; link.rel = 'stylesheet'; document.head.appendChild(link); }
@@ -111,7 +125,7 @@ function renderHeader() {
   $('#header').innerHTML = `${promo ? `<div class="promo"><div class="container promo-in"><span class="promo-dot"></span><p class="promo-text">${esc(promo.text)}</p>${promo.deadline ? `<span class="promo-timer" id="promoTimer"></span>` : ''}${promo.cta ? `<a class="promo-cta" href="${esc(promo.link)}" data-promo>${esc(promo.cta)} →</a>` : ''}<button type="button" class="promo-x" aria-label="Yopish">${ic('x')}</button></div></div>` : ''}<div class="container bar">
     <a href="/" aria-label="${esc(S().academy_name || 'Best Academy')}">${brandHtml()}</a>
     <nav class="nav" aria-label="Asosiy navigatsiya">${navLinks}</nav>
-    <div class="header-right">${lang}
+    <div class="header-right">${themeIsDark() ? '' : `<button type="button" class="icon-toggle" id="modeBtn" aria-label="${esc(isDarkMode() ? t('Yorug\' rejim') : t('Tungi rejim'))}" title="${esc(isDarkMode() ? t('Yorug\' rejim') : t('Tungi rejim'))}">${ic(isDarkMode() ? 'sun' : 'moon')}</button>`}${snowAllowed() ? `<button type="button" class="icon-toggle desk-only ${snowOn() ? '' : 'off'}" id="snowBtn" aria-label="${esc(t('Qor'))}" title="${esc(snowOn() ? t('Qorni o\'chirish') : t('Qorni yoqish'))}">${ic('snow')}</button>` : ''}${lang}
       <a class="btn btn-primary desk-only" href="/royxatdan-otish">${esc(t('Guruhga yozilish'))}</a>
       <a class="btn btn-primary btn-sm mob-only" style="height:2.5rem" href="/royxatdan-otish">${esc(t('Yozilish'))}</a>
       <button class="menu-btn mob-only" type="button" aria-label="Menyu" id="menuBtn">${ic('menu', 'icon-lg')}</button>
@@ -120,8 +134,13 @@ function renderHeader() {
     <button class="icon-btn close" data-sheet-close aria-label="Yopish">${ic('x')}</button>
     <p class="h" style="font-weight:800;font-size:1.1rem">${esc(S().academy_name || 'Best Academy')}</p>
     <nav style="margin-top:1.5rem">${navLinks}</nav>
+    ${snowAllowed() ? `<button type="button" class="btn btn-outline btn-block" id="snowBtnM" style="margin-top:1rem">${ic('snow')}${esc(snowOn() ? t('Qorni o\'chirish') : t('Qorni yoqish'))}</button>` : ''}
     <div style="margin-top:1.5rem;border-top:1px solid var(--border);padding-top:1.5rem"><a class="btn btn-primary btn-block" href="/royxatdan-otish">${esc(t('Guruhga yozilish'))}</a></div></aside>`;
   $('#menuBtn').onclick = () => document.body.classList.add('sheet-open');
+  if ($('#modeBtn')) $('#modeBtn').onclick = toggleMode;
+  if ($('#snowBtn')) $('#snowBtn').onclick = toggleSnow;
+  if ($('#snowBtnM')) $('#snowBtnM').onclick = () => { document.body.classList.remove('sheet-open'); toggleSnow(); };
+  if (typeof FX !== 'undefined') setTimeout(() => FX.Snow.refresh(), 0);
   if (promo) {
     $('.promo-x').onclick = () => { sessionStorage.setItem('ba-promo-closed', promoKey()); renderHeader(); bindLinks($('#header')); };
     if (promo.deadline) startPromoTimer(promo.deadline);
@@ -203,7 +222,7 @@ function pageHome() {
   const contacts = [['send', 'Telegram', '@' + (tgUrl().split('/').pop() || 'Hamdamovabbos'), tgUrl(), "Telegram orqali bog'lanish"], ['phone', 'Telefon', s.phone || t('Admin panelda kiritiladi'), s.phone ? `tel:${s.phone.replace(/\s/g, '')}` : null, "Qo'ng'iroq qilish"], ['instagram', 'Instagram', '@' + ((s.instagram_url || '').split('instagram.com/')[1] || 'abboshakimovich').split(/[/?]/)[0], s.instagram_url, "Sahifaga o'tish"], ['instagram', 'Ustoz Abbos — Instagram', '@' + ((s.instagram_teacher_url || '').split('instagram.com/')[1] || 'ustoz.abbos').split(/[/?]/)[0], s.instagram_teacher_url, "Sahifaga o'tish"]];
   const parents = [['shield', "Ochiq ma'lumot", "Jadval, davomiylik va oylik to'lov oldindan aniq ko'rsatilgan."], ['msg', 'Bevosita aloqa', "Ustoz bilan to'g'ridan-to'g'ri bog'lanish imkoniyati."], ['heart', "Shaxsiy e'tibor", "Kichik guruhlar — har bir o'quvchi ko'zdan qochmaydi."]];
   return `
-  <section class="hero" id="bosh"><div class="hero-bg"></div><div class="container hero-grid">
+  <section class="hero" id="bosh"><div class="hero-bg"><div class="aurora"><i></i><i></i><i></i></div></div><div class="container hero-grid">
     <div>
       <span class="pill reveal"><span class="dot"></span>${esc(t('Guruhlarga qabul ochiq'))}</span>
       <h1 class="reveal">${esc(t('Kimyoni tushunish'))} <span class="grad-text">${esc(t('endi ancha oson!'))}</span></h1>
@@ -403,6 +422,7 @@ function setupForm(defCourse, defGroup) {
     $('#again').onclick = () => { Object.assign(state, { full_name: '', phone: '+998 ', course_id: '', group_id: '', level: '', age: '', school: '', comment: '', consent: false }); draw(); };
     bindLinks(box);
     box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (typeof FX !== 'undefined') setTimeout(() => FX.sparks($('.success .big', box), 36), 350);
   }
   draw();
 }
@@ -472,6 +492,7 @@ async function renderPage() {
   $('#app').innerHTML = await fn();
   afterRender();
   track.page();
+  if (typeof FX !== 'undefined') FX.Snow.refresh();
   if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) setTimeout(() => el.scrollIntoView(), 30); } else window.scrollTo(0, 0);
 }
 function afterRender() {
@@ -516,5 +537,8 @@ window.addEventListener('scroll', () => $('#header').classList.toggle('scrolled'
   try { DATA = await api('/api/public'); } catch { DATA = { settings: {}, courses: [], groups: [], teachers: [], faqs: [], testimonials: [], topResults: [] }; }
   applyTheme();
   setupTracking();
+  if (typeof FX !== 'undefined') { if (!(MK().fx && MK().fx.intro === false)) FX.intro(); FX.ripples(); }
   renderAll();
+  startFx();
+  if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (!localStorage.getItem('ba-mode')) { applyTheme(); renderHeader(); } });
 })();
