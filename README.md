@@ -111,7 +111,7 @@ Eski holatlar avtomatik moslashadi: «Ko'rib chiqilmoqda» → Bog'lanildi, «Qa
 - Meta Pixel / Google Analytics sukut bo'yicha o'chiq; ID kiritilgandagina ishlaydi. Begona reklama tarmoqlari ulanmagan.
 
 ## Bildirishnomalar va jurnal
-- Admin panel tepasidagi qo'ng'iroqcha: yangi arizalar, javobsiz qolgan arizalar, tugayotgan kampaniyalar, noto'g'ri kod urinishlari.
+- Admin panel tepasidagi qo'ng'iroqcha: yangi arizalar, javobsiz qolgan arizalar, boshlanayotgan yoki tugayotgan kampaniyalar, bajarilmagan SQL haqida ogohlantirish. Noto'g'ri kod urinishlari faollik jurnaliga yoziladi.
 - **Faollik jurnali:** kirishlar, arizalar, holat o'zgarishlari, kurs/kampaniya/kontent o'zgarishlari.
 - Telegram xabari ixtiyoriy (yuqoridagi bo'lim); Telegram ishlamasa ham ariza saqlanadi.
 
