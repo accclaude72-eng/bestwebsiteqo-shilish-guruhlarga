@@ -22,7 +22,7 @@ const STATS = [
   ['teachers', 'Ustozlar', 'grad', 'color:#6ee7b7;background:rgba(52,211,153,.1)'],
   ['results', 'Natijalar', 'award', 'color:#f9c46b;background:rgba(249,196,107,.1)'],
 ];
-const DST = { new: 'color:#8fe9ff;background:rgba(143,233,255,.12)', review: 'color:#f9c46b;background:rgba(249,196,107,.12)', approved: 'color:#6ee7b7;background:rgba(52,211,153,.15)', rejected: 'color:#fca5a5;background:rgba(239,68,68,.15)' };
+const DST = { new: 'color:#8fe9ff;background:rgba(143,233,255,.12)', contacted: 'color:#f9c46b;background:rgba(249,196,107,.12)', consultation: 'color:#c4b5fd;background:rgba(196,181,253,.14)', enrolled: 'color:#6ee7b7;background:rgba(52,211,153,.15)', not_interested: 'color:#fca5a5;background:rgba(239,68,68,.15)', cancelled: 'color:#94a3b8;background:rgba(148,163,184,.15)' };
 let D = null; let userQ = '';
 
 function login(err = '', busy = false) {
@@ -81,8 +81,8 @@ function draw() {
       <div class="two">
         ${sec('Admin panelga kirishlar', "Admin kodi bilan kim va qachon kirgani (oxirgi 100 ta).", '', `<div class="table-wrap" style="max-height:22rem;overflow:auto"><table class="t"><thead><tr><th>Sana</th><th>IP</th><th>Qurilma</th></tr></thead><tbody>${D.adminLog.map((l) => `<tr><td style="white-space:nowrap">${fmtDateTime(l.created_date)}</td><td class="mono" style="font-size:.75rem">${esc(l.ip)}</td><td style="font-size:.75rem;color:#94a3b8;max-width:16rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(l.ua)}">${esc(l.ua)}</td></tr>`).join('') || '<tr><td colspan="3" style="text-align:center;color:#64748b;padding:1.5rem">Hali kirish bo\'lmagan.</td></tr>'}</tbody></table></div>`)}
         ${sec('Kirish kodlari', "Admin panel kodi va CEO parolini almashtirish. O'zgartirilgach, eski kod bilan kirgan hamma chiqarib yuboriladi.", '', `<form id="codes" class="form">
-          <div><label class="l" style="color:#cbd5e1" for="nac">Yangi admin kodi <span style="color:#64748b;font-weight:400">(kamida 4 belgi)</span></label><input class="in" id="nac" type="password" autocomplete="new-password" placeholder="O'zgartirmaslik uchun bo'sh qoldiring"></div>
-          <div><label class="l" style="color:#cbd5e1" for="ncp">Yangi CEO paroli <span style="color:#64748b;font-weight:400">(kamida 6 belgi)</span></label><input class="in" id="ncp" type="password" autocomplete="new-password" placeholder="O'zgartirmaslik uchun bo'sh qoldiring"></div>
+          <div><label class="l" style="color:#cbd5e1" for="nac">Yangi admin kodi <span style="color:#64748b;font-weight:400">(kamida 6 belgi)</span></label><input class="in" id="nac" type="password" autocomplete="new-password" placeholder="O'zgartirmaslik uchun bo'sh qoldiring"></div>
+          <div><label class="l" style="color:#cbd5e1" for="ncp">Yangi CEO paroli <span style="color:#64748b;font-weight:400">(kamida 8 belgi)</span></label><input class="in" id="ncp" type="password" autocomplete="new-password" placeholder="O'zgartirmaslik uchun bo'sh qoldiring"></div>
           <button class="btn btn-mint" type="submit" style="border-radius:.85rem">${ic('key')}Saqlash</button></form>`)}
       </div>
     </main></div>`;
@@ -101,8 +101,8 @@ function draw() {
   $('#codes').onsubmit = async (e) => {
     e.preventDefault(); const a = $('#nac').value.trim(); const c = $('#ncp').value.trim();
     if (!a && !c) return toast('Hech narsa kiritilmadi');
-    if (a && a.length < 4) return toast("Admin kodi kamida 4 belgi bo'lsin", 'err');
-    if (c && c.length < 6) return toast("CEO paroli kamida 6 belgi bo'lsin", 'err');
+    if (a && a.length < 6) return toast("Admin kodi kamida 6 belgi bo'lsin", 'err');
+    if (c && c.length < 8) return toast("CEO paroli kamida 8 belgi bo'lsin", 'err');
     const r = await api('/api/ceo/codes', { method: 'POST', body: { admin_code: a, ceo_password: c }, allowError: true });
     if (r && r.ok) { toast('Kirish kodlari yangilandi'); $('#nac').value = ''; $('#ncp').value = ''; } else toast("Saqlab bo'lmadi", 'err');
   };

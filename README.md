@@ -33,9 +33,9 @@ Ma'lumotlar **Supabase**da saqlanadi. Saytda email yoki parol bilan ro'yxatdan o
 `best-academy` papkasidagi `.env` faylini Bloknot bilan oching va to'ldiring:
 ```
 SUPABASE_URL=https://abcd1234.supabase.co
-SUPABASE_SERVICE_KEY=sb_secret_... kalitingiz
-ADMIN_CODE=admin kodingiz
-CEO_PASSWORD=CEO parolingiz
+SUPABASE_SERVICE_KEY=<sb_secret_... kalitingiz>
+ADMIN_CODE=<admin kodingiz>
+CEO_PASSWORD=<CEO parolingiz>
 ```
 Keyin ishga tushiring:
 ```powershell
@@ -92,16 +92,35 @@ CEO panelida 12 ta dizayn bor: 5 ta rang mavzusi va 7 ta butunlay boshqa uslub (
 - **Ko'rish:** dizayn yangi oynada faqat sizga ko'rsatiladi (sayt o'zgarmaydi).
 - **Qo'llash:** butun sayt shu zahoti yangi dizaynga o'tadi.
 
-## Reklama vositalari (Admin → Kontent → Reklama)
-- **Aksiya banneri:** sayt tepasidagi e'lon, tugma va teskari sanoq taymeri bilan.
-- **Meta Pixel / Google Analytics:** ID kiritilsa, sahifa ko'rishlar va har bir ariza («Lead») reklama tizimiga yuboriladi.
-- **UTM havolalar:** reklamaga tayyor havolalar; ariza qaysi reklamadan kelgani avtomatik yoziladi.
-- **«Qayerdan eshitdingiz?»** savoli va «Umumiy» sahifasida manbalar statistikasi.
-  Buning uchun Supabase'da bir marta bajaring: `alter table applications add column if not exists source text;`
+## 2026-12 yangilanishi: bir martalik SQL (MAJBURIY)
+Supabase → **SQL Editor** → `supabase/migrations/2026-12-18_upgrade.sql` faylining hammasini joylab **Run** bosing.
+U faqat yangi ustun va jadvallar qo'shadi (kampaniyalar, statistika, faollik jurnali, kurs rasmi/faol/tavsiya, ichki izoh, bog'lanish usuli). Mavjud ma'lumotlar o'chirilmaydi va o'zgarmaydi. SQL bajarilmaguncha admin panel «Umumiy» sahifasida ogohlantirish ko'rsatadi.
+
+## Arizalar holati
+Yangi → Bog'lanildi → Konsultatsiya belgilandi → O'qishga qabul qilindi, yoki Qiziqmadi / Bekor qilindi.
+Eski holatlar avtomatik moslashadi: «Ko'rib chiqilmoqda» → Bog'lanildi, «Qabul qilindi» → O'qishga qabul qilindi, «Rad etildi» → Qiziqmadi.
+- **Ichki izoh** faqat adminlarga ko'rinadi; **O'quvchiga izoh** o'quvchi kabinetida chiqadi.
+- Bir xil telefondan kelgan arizalar «takroriy» deb belgilanadi; CSV yuklab olish filtrlarga mos ishlaydi.
+
+## Reklama va kampaniyalar (Admin → Reklama va kampaniyalar)
+- 8 ta joy: e'lon qatori, bosh ekran kartochkasi, bo'limlar orasi, kurslar ichida, o'rta banner, footer, telefon pastki paneli, popup.
+- Holat: qoralama / faol / to'xtatilgan; boshlanish va tugash vaqti bo'yicha avtomatik «rejalashtirilgan» yoki «muddati o'tgan» bo'ladi.
+- Har bir joyda faqat eng ustuvor bitta kampaniya chiqadi. Ko'rishlar bir tashrifda bir marta hisoblanadi; CTR = bosish ÷ ko'rish.
+- Popup: 25 soniyadan keyin yoki sahifaning 60% o'qilganda, bir tashrifda bir marta, yopilsa 3 kun ko'rinmaydi; ro'yxatdan o'tish sahifasida chiqmaydi.
+- Tayyor shablonlar har doim **qoralama** bo'lib yaratiladi. «Bepul sinov darsi», «Do'stni taklif qilish», «Qabul muddati» faqat haqiqatan shunday taklif bo'lsa yoqilsin.
+- Meta Pixel / Google Analytics sukut bo'yicha o'chiq; ID kiritilgandagina ishlaydi. Begona reklama tarmoqlari ulanmagan.
+
+## Bildirishnomalar va jurnal
+- Admin panel tepasidagi qo'ng'iroqcha: yangi arizalar, javobsiz qolgan arizalar, tugayotgan kampaniyalar, noto'g'ri kod urinishlari.
+- **Faollik jurnali:** kirishlar, arizalar, holat o'zgarishlari, kurs/kampaniya/kontent o'zgarishlari.
+- Telegram xabari ixtiyoriy (yuqoridagi bo'lim); Telegram ishlamasa ham ariza saqlanadi.
+
+## Tekshiruv
+`npm test` — 57 ta avtomatik tekshiruv (ariza, xavfsizlik, kampaniyalar, statistika, yuklash, sirlar skaneri). `npm run check` — barcha fayllar sintaksisi.
 
 ## Dark mode va animatsiyalar
 - **Dark mode:** sarlavhadagi oy/quyosh tugmasi. Tanlov eslab qolinadi; birinchi marta qurilma sozlamasiga qarab ochiladi. Barcha yorug' dizaynlarda ishlaydi (Neon va Oltin o'zi to'q bo'lgani uchun ularda tugma chiqmaydi).
 - **Interaktiv qor:** tugmalar va logotip ustida qor uyumlari; sichqoncha yoki barmoq tegsa qor tushadi, ~9 soniyadan keyin qayta yog'adi. Fonda yengil qor yog'adi. Tashrif buyuruvchi ❄ tugmasi bilan o'chira oladi.
 - **Kolba maskot** (kompyuterda), **kirish animatsiyasi**, tugmalarda to'lqin effekti, ariza yuborilganda uchqunlar, bosh sahifada aurora nurlar.
-- Admin → Kontent → Reklama → **Sayt effektlari**: qor, maskot va kirish animatsiyasini butun sayt uchun yoqish/o'chirish.
+- Admin → Kontent → **Sayt effektlari**: qor, maskot va kirish animatsiyasini butun sayt uchun yoqish/o'chirish.
 - Telefon yoki kompyuterda «Harakatni kamaytirish» (reduce motion) yoqilgan bo'lsa, animatsiyalar o'z-o'zidan to'xtatiladi.

@@ -4,4 +4,6 @@
   <url><loc>https://bestvebsayt.vercel.app/kurslar</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://bestvebsayt.vercel.app/natijalar</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://bestvebsayt.vercel.app/royxatdan-otish</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://bestvebsayt.vercel.app/maxfiylik</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://bestvebsayt.vercel.app/shartlar</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

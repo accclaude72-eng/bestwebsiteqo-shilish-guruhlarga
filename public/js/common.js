@@ -78,7 +78,13 @@ const LEVELS = [{ value: 'boshlangich', label: "Boshlang'ich" }, { value: 'orta'
 const ENROLL = [{ value: 'open', label: 'Qabul ochiq' }, { value: 'limited', label: 'Joy kam qoldi' }, { value: 'waitlist', label: 'Navbat' }, { value: 'closed', label: 'Qabul yopilgan' }];
 const GROUP_STATUS = [{ value: 'open', label: 'Qabul ochiq' }, { value: 'full', label: "To'lgan" }, { value: 'closed', label: 'Yopilgan' }];
 const KNOW = [{ value: 'noldan', label: 'Noldan boshlayman' }, { value: 'asoslar', label: 'Asoslarim bor' }, { value: 'yaxshi', label: 'Yaxshi bilaman' }, { value: 'sertifikat', label: 'Sertifikatga tayyorlanaman' }];
-const STATUS = { new: 'Yangi', review: "Ko'rib chiqilmoqda", approved: 'Tasdiqlangan', rejected: 'Rad etilgan' };
+// Inquiry pipeline. Old values from the first version are shown with the new names.
+const STATUS = { new: 'Yangi', contacted: "Bog'lanildi", consultation: 'Konsultatsiya belgilandi', enrolled: "O'qishga qabul qilindi", not_interested: 'Qiziqmadi', cancelled: 'Bekor qilindi', review: "Bog'lanildi", approved: "O'qishga qabul qilindi", rejected: 'Qiziqmadi' };
+const STATUS_ORDER = ['new', 'contacted', 'consultation', 'enrolled', 'not_interested', 'cancelled'];
+const STATUS_CLS = { new: 'st-new', contacted: 'st-review', consultation: 'st-consult', enrolled: 'st-approved', not_interested: 'st-rejected', cancelled: 'st-cancel', review: 'st-review', approved: 'st-approved', rejected: 'st-rejected' };
+const CONTACT = { phone: "Telefon qo'ng'irog'i", telegram: 'Telegram' };
+const PLACEMENTS = { top_bar: "Yuqoridagi e'lon qatori", hero_card: 'Bosh ekrandagi aksiya kartochkasi', between_sections: "Bo'limlar orasida", course_card: 'Kurslar ichidagi aksiya kartochkasi', mid_banner: "Sahifa o'rtasidagi banner", footer_banner: 'Pastki (footer) banner', mobile_sticky: 'Telefonda pastki aksiya tugmasi', popup: 'Qalqib chiquvchi oyna (popup)' };
+const CAMPAIGN_STATE = { draft: 'Qoralama', scheduled: 'Rejalashtirilgan', active: 'Faol', paused: "To'xtatilgan", expired: 'Muddati tugagan' };
 const PAY = { unpaid: "To'lanmagan", pending: 'Kutilmoqda', paid: "To'langan" };
 const EXAM = [{ value: 'milliy_sertifikat', label: 'Milliy sertifikat imtihoni' }, { value: 'sinov_testi', label: 'Sinov testi' }, { value: 'ichki_imtihon', label: 'Ichki imtihon' }];
 const labelOf = (list, v) => (list.find((x) => x.value === v) || {}).label;
@@ -95,10 +101,10 @@ function t(s, vars) {
 
 // ---------- api ----------
 async function api(url, opts = {}) {
-  const res = await fetch(url, { method: opts.method || 'GET', headers: opts.body ? { 'Content-Type': 'application/json' } : {}, body: opts.body ? JSON.stringify(opts.body) : undefined, credentials: 'same-origin' });
+  const res = await fetch(url, { method: opts.method || 'GET', headers: { 'X-BA-Request': '1', ...(opts.body ? { 'Content-Type': 'application/json' } : {}) }, body: opts.body ? JSON.stringify(opts.body) : undefined, credentials: 'same-origin' });
   let data = null; try { data = await res.json(); } catch {}
   if (res.status === 401 && opts.onUnauthorized) opts.onUnauthorized();
-  if (!res.ok && !opts.allowError) { const e = new Error((data && data.reason) || `HTTP ${res.status}`); e.status = res.status; e.data = data; throw e; }
+  if (!res.ok && !opts.allowError) { const e = new Error((data && (data.message || data.reason)) || `HTTP ${res.status}`); e.status = res.status; e.data = data; throw e; }
   return data;
 }
 

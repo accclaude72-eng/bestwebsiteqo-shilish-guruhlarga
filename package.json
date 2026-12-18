@@ -4,7 +4,9 @@
   "description": "Best Academy — kimyo o'quv markazi sayti, admin panel va CEO panel",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node test/run.js",
+    "check": "node --check server.js && node --check store.js && node --check public/js/common.js && node --check public/js/site.js && node --check public/js/admin.js && node --check public/js/ceo.js && node --check public/js/fx.js"
   },
   "engines": {
     "node": ">=20"
